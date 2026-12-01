@@ -5,7 +5,7 @@ date: 2026-11-23T12:00:00-05:00
 tags: ["future", "systems-thinking", "consciousness", "spirituality"]
 ---
 
-*Version 1.13.0*
+*Version 1.16.0*
 
 This is what I desire: the world I want to live in and share with others. It names a destination rather than forecasting what will happen or laying out a step-by-step plan.
 
