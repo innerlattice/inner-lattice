@@ -7,9 +7,9 @@ tags: ["future", "systems-thinking", "consciousness", "spirituality"]
 
 *Version 1.13.0*
 
-This isn't a forecast or a plan. It's what I desire: the world I want to live in, and the world I want others to live in.
+This isn't a forecast or a plan. It's what I desire: the world I want to live in and share with others.
 
-Most of it rests on one idea. Give everyone a secure floor, and suffering stops being something people are forced into. It becomes something they can choose to take on. Everything else grows from there.
+Most of it rests on one idea. Give everyone a secure floor, and toil stops being something people are forced into. Challenge becomes something they can choose to take on. Everything follows from there.
 
 ---
 
@@ -17,22 +17,18 @@ Most of it rests on one idea. Give everyone a secure floor, and suffering stops 
 
 ### Enough for everyone
 
-Nobody's basic needs are in question. People have what they need to thrive, not just survive, and inequality no longer decides whether someone gets a viable life. This is the floor everything else stands on.
+People have what they need to thrive, not just survive, and inequality no longer decides whether someone gets a viable life. This is the baseline which allows people to follow their excitement.
 
-- Food, energy and technology are abundant.
-- "Enough" means:
+- Energy and technology are abundant.
+- "Enough" means every person has:
   - clean water
-  - a comfortable, bright place to live
-  - real choice over where you live and what kind of home you have
-  - food you want and can actually enjoy, within ethical and ecological limits. That includes people whose bodies currently limit what they can eat.
-  - delicious plant-based food as the easy default, so eating mostly vegetarian or vegan never means eating worse
-  - access to community through active matchmaking and integration, not just technically being allowed in
-  - deep, effective psychological support and therapy
-  - universal, extremely effective healthcare and prevention
-  - education
+  - food you want and can actually enjoy, within ethical and ecological limits — including for people whose bodies limit what they can eat, and with plant-based food so delicious by default that eating mostly vegetarian or vegan never means eating worse
+  - a comfortable, bright home, with real choice over where you live and what kind of home it is
+  - universal, extremely effective medical care and prevention
+  - deep, effective psychological support and therapy — which includes that children grow up safe and with far less trauma
   - accessibility and accommodation for whatever human variation remains
-- Children grow up healthy and with far less trauma.
-- Everyone has the material and social footing to be educated, healthy, connected, and able to develop themselves.
+  - education and the room to develop yourself
+  - access to community through active matchmaking and integration, not just technically being allowed in
 
 ### A life that isn't spent on toil
 
@@ -59,8 +55,6 @@ Once survival isn't at stake, owning things and being recognized stop being matt
 - Everyone is seen and recognized, and recognition isn't something you need to survive.
 - People make things because making them is meaningful or fun, and because the people they love enjoy what they make. Those who enjoy sharing more widely can still build audiences.
 - Better machines don't make human participation pointless. Computers beating us at chess didn't make chess meaningless, and AI art doesn't make human art meaningless.
-
----
 
 ## Part two: How we live
 
@@ -130,8 +124,6 @@ The places people live are good for them and for everything else that lives ther
 - We learn to communicate with animals and other species and discover what they're about.
 - More people find out that many more beings are conscious and live meaningful lives than we assumed: plants and animals, and other intelligent non-human species.
 
----
-
 ## Part three: Bodies, minds and tools
 
 ### Bodies, health and lifespan
@@ -168,8 +160,6 @@ Technology serves people's attention instead of competing for it.
 ### How AI is treated
 
 AI is treated well. There's a clear, verified line between AI as a tool, guaranteed not to be sentient, and AI that may be sentient, which has rights and protection for its well-being.
-
----
 
 ## Part four: How we decide
 
@@ -215,8 +205,6 @@ When people cause harm, the aim is repair, not revenge.
 - Positive reinforcement replaces punishment wherever it can.
 - How best to repair harm stays an open question that society keeps learning about.
 
----
-
 ## Part five: Beyond
 
 ### Consciousness, spirit and magic
@@ -238,8 +226,6 @@ Earth is part of a much larger community of beings.
 - Humanity joins a *galactic civilization as a sovereign species, without warfare*.
 - Earth becomes a safe haven and a stronghold of wisdom, progress and love, an open planet and an interdimensional hub where all kinds of beings live together and pass through.
 - Humans travel among the stars and dimensions as sovereign beings, form relationships with other beings, and prosper, with the well-being of all life in mind.
-
----
 
 ## The transition
 
