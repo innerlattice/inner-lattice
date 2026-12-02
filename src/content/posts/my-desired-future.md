@@ -5,7 +5,7 @@ date: 2026-11-23T12:00:00-05:00
 tags: ["future", "systems-thinking", "consciousness", "spirituality"]
 ---
 
-*Version 1.16.0*
+*Version 1.16.1*
 
 This is what I desire: the world I want to live in and share with others. It names a destination rather than forecasting what will happen or laying out a step-by-step plan.
 
@@ -48,7 +48,7 @@ Nobody spends most of their life *moving item A to place B* to earn credits for 
 Once survival isn't at stake, owning things and being recognized stop being matters of life and death, and both can become kinder.
 
 - Personal ownership works inside a resource-based economy, where common ownership and personal access live side by side: what can be shared generally is, and people keep the things they have a particular affinity for.
-- There are resource-based credits, and people can invest them in initiatives they care about.
+- There are resource-based credits, and people can spend them to obtain goods and services, or to support initiatives they care about. Credits are returned when items are returned for recycling.
 - Inheritance exists, but things pass on because the heir will use them or they mean something. Unused things go back to the commons.
 - Some markets continue. People with distinctive taste, craft, or vision are recognized for it socially, without that recognition turning into extreme wealth or domination.
 - Everyone is seen and recognized, and recognition isn't something you need to survive.
