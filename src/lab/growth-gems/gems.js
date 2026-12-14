@@ -323,7 +323,7 @@ precision highp float;
 in vec2 uv; out vec4 o;
 uniform float t, spin, kind, stage, cert, rings, px;
 uniform vec3 hi, mid, lo;
-const float TILT = 0.32;
+const float TILT = 0.14;
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
 float sdOct(vec3 p, float s){ p = abs(p); return (p.x + p.y + p.z - s) * 0.57735027; }
@@ -351,11 +351,11 @@ float leaf(vec3 p, vec3 base, float az, float el, float L, float W){
   q.xz = rot(az) * q.xz;
   q.xy = rot(el) * q.xy;
   q.x -= L * 0.5;
-  q.y -= 0.9 * q.z * q.z / W - 0.12 * q.x * q.x / L;
+  q.y -= 0.5 * q.z * q.z / W - 0.1 * q.x * q.x / L;
   float b = L * 0.5, w = W * 0.5;
   float r = (b * b / w + w) * 0.5, d = (b * b / w - w) * 0.5;
-  vec2 e = vec2(sdVesica(vec2(q.z, q.x), r, d), abs(q.y) - 0.014);
-  return (min(max(e.x, e.y), 0.0) + length(max(e, 0.0))) * 0.75 - 0.008;
+  vec2 e = vec2(sdVesica(vec2(q.z, q.x), r, d), abs(q.y) - 0.018);
+  return min(max(e.x, e.y), 0.0) + length(max(e, 0.0)) - 0.008;
 }
 
 // A regular pyramid of n sides, standing on y = 0: the polytopal tier of the fir.
@@ -432,15 +432,19 @@ vec2 gem(vec3 p){
 }
 
 // Scale and centre each figure in its frame: x is object units per view unit, y the figure's middle.
-vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.8, -0.18) : vec2(1.04, 0.0); }
+vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.9, -0.16) : stage < 1.5 ? vec2(1.1, 0.0) : vec2(1.04, 0.0); }
 
-vec2 map(vec3 p){
-  p.yz = rot(-TILT) * p.yz;
+// From the camera's frame to the figure's own, so anything drawn on the figure turns with it.
+vec3 toObject(vec3 p){
+  p.yz = rot(TILT) * p.yz; // look down on the figure a little
   p.xz = rot(spin + (kind < 0.5 ? 0.0 : 0.5)) * p.xz;
   vec2 f = fit();
-  p = p * f.x + vec3(0.0, f.y, 0.0);
-  vec2 d = kind < 0.5 ? gem(p) : plant(p);
-  return vec2(d.x / f.x, d.y);
+  return p * f.x + vec3(0.0, f.y, 0.0);
+}
+vec2 map(vec3 p){
+  vec3 q = toObject(p);
+  vec2 d = kind < 0.5 ? gem(q) : plant(q);
+  return vec2(d.x / fit().x, d.y);
 }
 vec3 normal(vec3 p){
   vec2 e = vec2(0.001, 0.0);
@@ -452,14 +456,20 @@ vec3 nacre(float d, float c){ vec3 r = 0.5 + 0.5 * cos(6.2831853 * 2.0 * 1.53 * 
 void main(){
   vec3 ro = vec3(0.0, 0.0, 2.6);
   vec3 rd = normalize(vec3(uv * 0.42, -1.0));
-  vec2 h; float s = 0.0, dmin = 1e3; bool hit = false;
-  for (int i = 0; i < 110; i++) {
+  // The plants bend, sway and cup their leaves, so their distances are only estimates.
+  // Short steps keep the march from jumping through a thin leaf seen edge on, which
+  // otherwise tears and warps the leaves as they turn.
+  float step = kind > 0.5 ? 0.6 : 1.0;
+  vec2 h, hmin; float s = 0.0, dmin = 1e3, smin = 0.0; bool hit = false;
+  for (int i = 0; i < 220; i++) {
     h = map(ro + rd * s);
-    dmin = min(dmin, h.x);
-    if (h.x < 0.0008) { hit = true; break; }
-    s += h.x;
+    if (h.x < dmin) { dmin = h.x; smin = s; hmin = h; }
+    if (h.x < 0.0005) { hit = true; break; }
+    s += h.x * step;
     if (s > 5.0) break;
   }
+  // A ray that only grazes the figure is shaded where it passed closest, not far behind it.
+  if (!hit) { s = smin; h = hmin; }
   float alpha = hit ? 1.0 : smoothstep(px * 1.5, 0.0, dmin);
   vec3 col = vec3(0.0);
   if (alpha > 0.0) {
@@ -474,9 +484,9 @@ void main(){
     // Light through a thin leaf, seen from the shaded side.
     if (kind > 0.5 && h.y < 0.5 && stage < 1.5) body += hi * 0.35 * clamp(dot(-n, L), 0.0, 1.0);
     float ct = sqrt(1.0 - (1.0 - ndv * ndv) / (1.53 * 1.53));
-    vec3 film = nacre(0.38 + 0.12 * sin(dot(p, vec3(3.0, 2.0, 1.0)) + t * 0.4), ct);
+    vec3 film = nacre(0.38 + 0.07 * sin(dot(toObject(p), vec3(3.0, 2.0, 1.0)) + t * 0.4), ct);
     film = clamp(film / max(dot(film, vec3(0.3333)), 0.05), 0.6, 1.5);
-    float iri = stage < 0.5 ? 0.12 : stage < 1.5 ? 0.22 : 0.34;
+    float iri = stage < 0.5 ? 0.12 : stage < 1.5 ? 0.2 : 0.28;
     col = mix(body, body * film, iri);
     float fres = pow(1.0 - ndv, 3.0);
     vec3 refl = reflect(rd, n);
@@ -491,7 +501,7 @@ void main(){
     vec2 f = fit();
     float top = kind < 0.5 ? 0.84 : (0.98 - f.y) / f.x;
     vec3 a = vec3(0.0, top, 0.0);
-    a.yz = rot(TILT) * a.yz;
+    a.yz = rot(-TILT) * a.yz;
     vec2 tip = a.xy / ((ro.z - a.z) * 0.42);
     vec2 d = (uv - tip) / 0.22;
     float glow = max(0.0, 1.0 - length(d));
@@ -543,20 +553,17 @@ const stageIndex = { sprout: 0, sapling: 1, evergreen: 2 };
 const vec = (h) => rgb(h).map((v) => v / 255);
 const TURN = Math.PI * 2;
 
-// A gem turns while it, or the row it sits in, is hovered, and settles back to rest after.
+// A gem turns slowly while it, or the row it sits in, is hovered. Let go, and it coasts
+// to a stop wherever it is, as a thing with a little weight would; it never turns back.
+const SPIN_SPEED = 0.6; // radians a second, about a turn every ten seconds
+const SPIN_EASE = 0.8; // radians a second, gained or lost each second
 function updateSpin(canvas, dt) {
   const host = canvas.closest('.post-item, .series-part, .stage-card, .ladder-step, .grow-stage, td') ?? canvas;
   const hovered = state.motion && host.matches(':hover');
-  canvas.spinSpeed = hovered ? Math.min((canvas.spinSpeed ?? 0) + dt * 6, 2.4) : 0;
-  let spin = canvas.spin ?? 0;
-  if (hovered) spin += canvas.spinSpeed * dt;
-  else {
-    const rest = Math.round(spin / TURN) * TURN;
-    spin += (rest - spin) * Math.min(1, dt * 6);
-    if (Math.abs(rest - spin) < 0.002) spin = 0;
-  }
-  canvas.spin = spin;
-  return hovered || spin !== 0;
+  const speed = canvas.spinSpeed ?? 0;
+  canvas.spinSpeed = hovered ? Math.min(speed + dt * SPIN_EASE, SPIN_SPEED) : Math.max(speed - dt * SPIN_EASE, 0);
+  canvas.spin = ((canvas.spin ?? 0) + canvas.spinSpeed * dt) % TURN;
+  return canvas.spinSpeed > 0;
 }
 
 function drawShaderGems(time, dt) {
@@ -572,9 +579,9 @@ function drawShaderGems(time, dt) {
     if (box.bottom < 0 || box.top > innerHeight || box.width === 0) continue;
     const size = Math.round(box.width * devicePixelRatio);
     if (canvas.width !== size) canvas.width = canvas.height = size;
-    const moving = updateSpin(canvas, dt);
-    turning ||= moving;
-    const key = moving ? canvas : `${canvas.dataset.key}|${size}`;
+    turning = updateSpin(canvas, dt) || turning;
+    // A gem left at its own angle draws on its own; the rest share a drawing.
+    const key = canvas.spin ? canvas : `${canvas.dataset.key}|${size}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(canvas);
   }
