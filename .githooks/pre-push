@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks a push that changes a post without raising its version.
+exec node scripts/check-versions.mjs "$@"
