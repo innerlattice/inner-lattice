@@ -2,6 +2,7 @@
 title: "Toward a universal theory of interactive software"
 description: "One model for almost all interactive software: four primitives and nine principles, grounded in constraints that are true of all interactive software, from which features now built as separate services follow."
 date: 2026-10-03T12:00:00-04:00
+version: "2.1.0"
 tags: ["software-engineering", "architecture", "systems-thinking", "ontology", "agents"]
 ---
 

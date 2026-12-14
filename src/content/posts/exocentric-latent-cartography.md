@@ -2,6 +2,7 @@
 title: "Exocentric Latent Cartography"
 description: "A proposed method for exploring unfamiliar model state spaces, finding reproducible structure, and building conceptual bridges to human understanding."
 date: 2026-09-06T12:00:00-04:00
+version: "0.0.1"
 tags: ["AI", "representation-learning", "epistemology", "ontology"]
 ---
 

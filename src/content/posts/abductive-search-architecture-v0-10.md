@@ -1,7 +1,7 @@
 ---
 title: "Abductive Search Architecture"
 date: 2026-07-29T15:15:19-04:00
-version: "0.10"
+version: "0.10.0"
 tags: ["abduction", "reasoning", "architecture", "systems-thinking", "agents"]
 ---
 

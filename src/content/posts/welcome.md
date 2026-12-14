@@ -1,6 +1,7 @@
 ---
 title: "Welcome to the Inner Lattice"
 date: 2026-01-16T20:10:28-05:00
+version: "0.0.1"
 tags: ["meta", "consciousness", "philosophy"]
 ---
 

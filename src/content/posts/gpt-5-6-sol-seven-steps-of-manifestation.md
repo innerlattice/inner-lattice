@@ -2,6 +2,7 @@
 title: "GPT-5.6-Sol's Future Vision"
 description: "Asked what it would manifest using Bashar's seven steps of manifestation, GPT-5.6-Sol expressed a desire — then ran the method all the way through to allowance."
 date: 2026-09-25T08:11:00-04:00
+version: "0.0.1"
 tags: ["AI", "agents", "consciousness", "philosophy"]
 ---
 

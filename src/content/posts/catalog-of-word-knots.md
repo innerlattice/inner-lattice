@@ -2,7 +2,7 @@
 title: "Catalog of word knots"
 description: "Fifteen words that drifted far from the senses they once carried, often to near-opposites, from individual and idea to absolute and empirical, each with its sense today and its older sense."
 date: 2026-12-14T02:06:00-05:00
-version: "1.0"
+version: "0.1.0"
 tags: ["language", "semantics", "etymology", "hegel", "philosophy"]
 ---
 

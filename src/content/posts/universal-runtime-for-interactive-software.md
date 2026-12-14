@@ -2,6 +2,7 @@
 title: "Toward a universal runtime for interactive software"
 description: "A runtime for the theory of choices, resolvers, records, and functions needs four components: a record store, an evaluator, a dispatcher, and sequencers. Databases, caches, workflow engines, experimentation platforms, and sync engines are partial implementations or configurations of them."
 date: 2026-10-03T12:10:00-04:00
+version: "2.1.0"
 tags: ["software-engineering", "architecture", "systems-thinking", "agents"]
 ---
 

@@ -2,6 +2,7 @@
 title: "Separate requirements from implementations"
 description: "Keep requirements clear when tools, teams, and procedures change. Use defined roles, shared references, and explicit assignments."
 date: 2026-08-04T12:00:00-04:00
+version: "0.6.0"
 tags: ["ontology", "systems-thinking", "agents", "knowledge-management", "software-engineering"]
 ---
 

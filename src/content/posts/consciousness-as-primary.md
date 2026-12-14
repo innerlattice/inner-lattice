@@ -1,6 +1,7 @@
 ---
 title: "On Consciousness as Primary"
 date: 2026-01-17T12:00:00-05:00
+version: "0.0.1"
 tags: ["consciousness", "philosophy", "agents"]
 ---
 

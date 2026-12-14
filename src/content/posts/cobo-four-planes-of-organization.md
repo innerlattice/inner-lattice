@@ -1,6 +1,7 @@
 ---
 title: "Living Subsystems Across the Four Planes"
 date: 2026-06-17T06:21:07-04:00
+version: "0.13.0"
 tags: ["organizations", "ontology", "systems-thinking", "agents", "knowledge-base"]
 ---
 

@@ -2,6 +2,7 @@
 title: "Aya's Process: Following Excitement Through Resistance"
 description: "A four-step process for when you feel stuck: check your excitement, widen your options, meet the part of you that resists, and integrate what it holds."
 date: 2026-11-07T23:30:55-05:00
+version: "1.0.0"
 tags: ["inner-work", "parts-work", "emotion", "personal-growth", "consciousness"]
 ---
 

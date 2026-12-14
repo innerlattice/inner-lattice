@@ -2,7 +2,7 @@
 title: "Knots across depths"
 description: "Knots live at four depths, from concepts and words down to core beliefs and the body, and every depth unties with the same move: notice the frozen pattern, pause the automatic response, meet it with a live contradiction, and let it update."
 date: 2026-12-14T02:10:00-05:00
-version: "1.0"
+version: "0.1.0"
 tags: ["consciousness", "ontology", "language", "inner-work", "philosophy"]
 ---
 

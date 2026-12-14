@@ -2,7 +2,7 @@
 title: "Untying core beliefs"
 description: "How core beliefs form from a few salient memories and run every appraisal, and a procedure for untying them at the root by two routes, memory and love, with the capacities each route needs."
 date: 2026-12-14T02:05:00-05:00
-version: "1.0"
+version: "0.1.0"
 tags: ["inner-work", "parts-work", "emotion", "memory-reconsolidation", "consciousness"]
 ---
 

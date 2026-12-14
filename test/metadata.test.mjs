@@ -278,7 +278,7 @@ test('the not-found page has no site header or footer', async () => {
 
 test('a versioned post shows its growth gem and names its version in structured data', async () => {
   const html = await readPage('my-desired-future');
-  const unversioned = await readPage('turn-inward');
+  const unversioned = await readPage('finops-and-unregretted-work-framework');
 
   assert.match(html, /<span class="gem is-evergreen" role="img" aria-label="evergreen, version 1\.16\.1: established, kept up to date" data-version="1\.16\.1" tabindex="0"/);
   assert.ok(html.includes('"version":"1.16.1"'));
@@ -289,6 +289,6 @@ test('lists mark versioned posts with their growth stage and planned parts with 
   const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
   const series = await readPage('series/untying-knots');
 
-  assert.match(home, /<span class="gem is-sapling" role="img" aria-label="sapling, version 0\.10: taking shape" data-version="0\.10"/);
+  assert.match(home, /<span class="gem is-sapling" role="img" aria-label="sapling, version 0\.10\.0: taking shape" data-version="0\.10\.0"/);
   assert.match(series, /<span class="gem is-seed" role="img" aria-label="forthcoming">/);
 });

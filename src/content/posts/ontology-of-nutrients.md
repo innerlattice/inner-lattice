@@ -1,6 +1,7 @@
 ---
 title: "Ontology of Nutrients"
 date: 2026-06-25T12:00:00-04:00
+version: "4.0.0"
 tags: ["ontology", "nutrition", "health", "knowledge-base"]
 ---
 

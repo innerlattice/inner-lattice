@@ -1,6 +1,7 @@
 ---
 title: "Why Voice Models Become Embodied"
 date: 2026-07-27T12:00:00Z
+version: "0.3.0"
 tags: ["voice", "embodiment", "AI", "speech"]
 ---
 

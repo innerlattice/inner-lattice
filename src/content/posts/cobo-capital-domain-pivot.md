@@ -1,6 +1,7 @@
 ---
 title: "Five Forms of Capital"
 date: 2026-06-15T06:21:07-04:00
+version: "0.13.0"
 tags: ["organizations", "ontology", "systems-thinking", "operations", "knowledge-base"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Untying words"
 description: "A ladder of seven upgrades to the hidden theory of what words are, from learning words by association to seeing a definition as a frozen moment of something living, plus the knots that run through everyday speech."
 date: 2026-12-14T02:07:00-05:00
-version: "1.0"
+version: "0.1.0"
 tags: ["language", "semantics", "philosophy", "communication", "ontology"]
 ---
 

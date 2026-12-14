@@ -1,6 +1,7 @@
 ---
 title: "The Comprehensive Orthogonal Business Ontology (COBO)"
 date: 2026-06-13T06:21:07-04:00
+version: "0.13.0"
 tags: ["ontology", "organizations", "systems-thinking", "operations", "knowledge-base", "agents"]
 ---
 

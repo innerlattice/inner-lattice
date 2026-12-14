@@ -1,6 +1,7 @@
 ---
 title: "The Four Planes of the Autonomous Organization"
 date: 2026-06-16T06:21:07-04:00
+version: "0.13.0"
 tags: ["organizations", "systems-thinking", "ontology", "knowledge-base"]
 ---
 

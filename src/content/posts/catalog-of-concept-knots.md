@@ -2,7 +2,7 @@
 title: "Catalog of concept knots"
 description: "Common cultural knots about being, motion, will, and suffering, each with its untying, its lineage, and a practice, plus Hegel's key concepts compressed into the language of computation and self-reference."
 date: 2026-12-14T02:08:00-05:00
-version: "1.0"
+version: "0.1.0"
 tags: ["ontology", "philosophy", "hegel", "consciousness", "inner-work"]
 ---
 

@@ -2,6 +2,7 @@
 title: "THE SINGULARITY FAQ FOR PEOPLE WHO MISSED THE PATCH NOTES"
 description: "What remains scarce when cognition stops being scarce."
 date: 2026-08-28T12:00:00-04:00
+version: "0.0.1"
 tags: ["agents", "AI", "agency", "systems-thinking", "future"]
 ---
 

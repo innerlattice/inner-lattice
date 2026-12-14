@@ -2,7 +2,7 @@
 title: "Untying concepts"
 description: "A reusable method for finding the knots a culture hands down and untying them: the terms, four root moves that freeze most knots, an entry template, entry criteria, and how to lay a catalog out as a ladder readers can climb from wherever they start."
 date: 2026-12-14T02:09:00-05:00
-version: "1.0"
+version: "0.1.0"
 tags: ["ontology", "philosophy", "language", "hegel", "inner-work"]
 ---
 

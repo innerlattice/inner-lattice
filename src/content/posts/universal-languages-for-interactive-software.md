@@ -2,6 +2,7 @@
 title: "Toward a universal set of languages for interactive software"
 description: "A language for programs built on the theory of choices, resolvers, records, and functions, derived from what existing languages give up and gain. Code varies along two independent axes: computational power, and whether the code uses the one effect, choose. Laws, commitments, bindings, scopes, goals, presentation, and versions are declarations. A reservation module shows what a compiler can derive from source."
 date: 2026-10-03T12:20:00-04:00
+version: "2.1.0"
 tags: ["software-engineering", "architecture", "systems-thinking", "ontology", "agents"]
 ---
 
