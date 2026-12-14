@@ -1420,8 +1420,14 @@ time {
   margin-left: 0.1em;
 }
 
-/* In lists the gems rest in grey, so the page's only colour does not pull the eye,
-   and each takes its colour back while its row is hovered. */
+/* Leading an article's date, the gem sits a little closer to it than the tags do. */
+.post-meta > .gem:first-child {
+  margin-right: calc(var(--spacing-xs) - var(--spacing-md));
+}
+
+/* The gems rest in grey, so the page's only colour does not pull the eye. In a list
+   each takes its colour back while its row is hovered; on an article, while the gem
+   itself is hovered or focused. */
 .gem {
   --gem-quiet: grayscale(1) brightness(0.72) contrast(1.3) opacity(0.6);
 }
@@ -1439,19 +1445,24 @@ time {
 .post-item .gem canvas,
 .post-item .gem::before,
 .series-part .gem canvas,
-.series-part .gem::before {
+.series-part .gem::before,
+.post-header .gem canvas,
+.post-header .gem::before {
   filter: var(--gem-quiet);
   transition: filter 0.4s var(--ease-out);
 }
 
 .post-item:hover .gem canvas,
 .series-part:hover .gem canvas,
+.post-header .gem:hover canvas,
 .gem:focus-visible canvas {
   filter: drop-shadow(0 0.06em 0.08em light-dark(rgb(30 40 50 / 0.22), rgb(0 0 0 / 0.5)));
 }
 
 .post-item:hover .gem::before,
-.series-part:hover .gem::before {
+.series-part:hover .gem::before,
+.post-header .gem:hover::before,
+.gem:focus-visible::before {
   filter: none;
 }
 
