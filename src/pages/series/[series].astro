@@ -28,20 +28,18 @@ const description = `${series.description} ${published} of ${series.parts.length
       {series.parts.map((part) => (
         part.post ? (
           <li class="post-item">
-            <GrowthGem version={part.post.data.version} />
             <a href={`/${part.post.id}`} class="post-title">
               {part.title}
-            </a>{" "}
+            </a>{" "}<GrowthGem version={part.post.data.version} />
             <span class="post-meta">
               <time datetime={part.post.data.date.toISOString()}>{formatDate(part.post.data.date)}</time>
             </span>
           </li>
         ) : (
           <li class="post-item is-planned">
-            <GrowthGem planned />
             <span class="post-title">
               {part.title}
-            </span>{" "}
+            </span>{" "}<GrowthGem planned />
             <span class="post-meta">forthcoming</span>
           </li>
         )

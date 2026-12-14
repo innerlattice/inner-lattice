@@ -1405,22 +1405,19 @@ time {
   }
 }
 
-/* In a list of posts the gem takes a column of its own at the right edge, out of
-   the reading path: a column to scan down rather than a mark to read past. */
-.post-item:has(> .gem) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--spacing-md);
+/* In a list of posts the gem trails the title like a footnote mark, so titles and
+   dates keep their left edge. The title runs inline to carry it. */
+.post-item:has(> .gem) > .post-title {
+  display: inline;
 }
 
-.post-item:has(> .gem) > :not(.gem) {
-  grid-column: 1;
+.post-item:has(> .gem) > .post-meta {
+  margin-top: var(--spacing-xs);
 }
 
 .post-item > .gem {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
+  --gem-size: 1em;
+  margin-left: 0.1em;
 }
 
 /* In lists the gems rest in grey, so the page's only colour does not pull the eye,

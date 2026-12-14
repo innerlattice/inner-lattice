@@ -25,7 +25,7 @@ When you revise a post, raise `version` and set `updated` to the time of the rev
 
 ### Versions and growth stages
 
-A post's version says how established it is, and readers see it as a growth stage, a small 3D plant that rests in grey at the right of post lists and takes its colour on hover:
+A post's version says how established it is, and readers see it as a growth stage, a small 3D plant that trails each title in post lists, resting in grey until hovered:
 
 | Version | Stage | Reads as |
 | --- | --- | --- |
