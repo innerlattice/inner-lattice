@@ -8,7 +8,7 @@ export const palettes = {
     label: 'grove',
     sprout: { hi: '#efffc2', mid: '#a8dc4f', lo: '#4f8f22' },
     sapling: { hi: '#c4f7e2', mid: '#36bd95', lo: '#146b57' },
-    evergreen: { hi: '#a9eadb', mid: '#1b8a73', lo: '#0a3f3c' },
+    evergreen: { hi: '#8fd9a4', mid: '#1f6e42', lo: '#0a3320' },
   },
   pearl: {
     label: 'pearl',
@@ -24,17 +24,11 @@ export const palettes = {
   },
 };
 
-export const concepts = {
-  certainty: 'certainty',
-  botanical: 'botanical',
-  crystal: 'crystal',
-  shader: 'shader',
-};
 
 // Thin-film colours, after the pearl in material-tiles: pink, lavender, cyan, mint, gold.
 const FILM = ['#ff9ec7', '#c9a8ff', '#8fe3ff', '#b6ffd8', '#ffe39a', '#ff9ec7'];
 
-const state = { concept: 'certainty', palette: 'grove', motion: true, samples: true };
+const state = { concept: 'plant', palette: 'grove', motion: true, samples: true };
 let uid = 0;
 
 /* ---------- small geometry and colour helpers ---------- */
@@ -193,7 +187,7 @@ const certainty = {
     return `${defs(id, pal)}${facets}${tableShade}
       ${sheen(id, `<path d="${closed(outer)}"/>`, 0.38)}
       <path d="${closed(outer)}" fill="none" stroke="${pal.hi}" stroke-width="0.45" stroke-linejoin="miter" opacity="0.75"/>
-      ${sparkles(Math.min(g.major, 3), [[-4.2, -5.4, 2.4], [5, 2.6, 1.6], [-1.5, 5.5, 1.3]])}`;
+      ${sparkles(1, [[-4.2, -5.4, 2.4]])}`;
   },
 };
 
@@ -224,7 +218,7 @@ const botanical = {
       const t = count === 1 ? 0.5 : i / (count - 1);
       const y = 5 - t * 13;
       const side = i % 2 ? 1 : -1;
-      const len = 6.4 - t * 2.6;
+      const len = 8 - t * 3;
       leaves += leaf(0, y, len, side > 0 ? -35 : 215, pal, i);
     }
     return `${defs(id, pal)}
@@ -252,7 +246,7 @@ const botanical = {
       <rect x="-1.3" y="6" width="2.6" height="4.6" fill="${pal.lo}"/>
       ${tri}
       ${sheen(id, clip, 0.35)}
-      ${sparkles(Math.min(g.major, 3), [[0, -10.4, 2.4], [-5.5, 3.4, 1.4], [4.2, -2.4, 1.2]])}`;
+      ${sparkles(1, [[0, -10.4, 2.4]])}`;
   },
 };
 
@@ -310,13 +304,16 @@ const crystal = {
     return `${defs(id, pal)}${faces}
       ${sheen(id, `<path d="${outline}"/>`, 0.38)}
       <path d="${outline}" fill="none" stroke="${pal.hi}" stroke-width="0.45" stroke-linejoin="miter" opacity="0.7"/>
-      ${sparkles(Math.min(g.major, 3), [[-3.6, -6.4, 2.4], [6.2, 2.8, 1.5], [-6, 4.2, 1.3]])}`;
+      ${sparkles(1, [[-3.6, -6.4, 2.4]])}`;
   },
 };
 
 const svgConcepts = { certainty, botanical, crystal };
 
-/* ---------- concept: shader (raymarched, with thin-film iridescence) ---------- */
+/* ---------- 3D concepts: raymarched, with thin-film iridescence ---------- */
+// One program draws two scenes. kind 0 is the faceted gem; kind 1 is the plant:
+// a seed with two cotyledons, a sapling with leaves set at the golden angle, and a
+// fir of crisp hexagonal pyramids. Each moves a little at rest and turns while hovered.
 
 const VS = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -324,64 +321,186 @@ in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0.0, 1.0); }`
 const FS = `#version 300 es
 precision highp float;
 in vec2 uv; out vec4 o;
-uniform float t, stage, cert, px;
+uniform float t, spin, kind, stage, cert, rings, px;
 uniform vec3 hi, mid, lo;
+const float TILT = 0.32;
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+
 float sdOct(vec3 p, float s){ p = abs(p); return (p.x + p.y + p.z - s) * 0.57735027; }
 float sdBox(vec3 p, vec3 b){ vec3 q = abs(p) - b; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0); }
-float map(vec3 p){
-  p.xz *= rot(t * 0.35);
-  p.yz *= rot(0.5);
+float sdCapsule(vec3 p, vec3 a, vec3 b, float r){ vec3 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
+float sdEllipsoid(vec3 p, vec3 r){ float k0 = length(p / r); float k1 = length(p / (r * r)); return k0 * (k0 - 1.0) / k1; }
+float sdVesica(vec2 p, float r, float d){
+  p = abs(p); float b = sqrt(r * r - d * d);
+  return ((p.y - b) * d > p.x * b) ? length(p - vec2(0.0, b)) : length(p - vec2(-d, 0.0)) - r;
+}
+float sdTri(vec2 p, vec2 p0, vec2 p1, vec2 p2){
+  vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;
+  vec2 v0 = p - p0, v1 = p - p1, v2 = p - p2;
+  vec2 q0 = v0 - e0 * clamp(dot(v0, e0) / dot(e0, e0), 0.0, 1.0);
+  vec2 q1 = v1 - e1 * clamp(dot(v1, e1) / dot(e1, e1), 0.0, 1.0);
+  vec2 q2 = v2 - e2 * clamp(dot(v2, e2) / dot(e2, e2), 0.0, 1.0);
+  float s = sign(e0.x * e2.y - e0.y * e2.x);
+  vec2 d = min(min(vec2(dot(q0, q0), s * (v0.x * e0.y - v0.y * e0.x)), vec2(dot(q1, q1), s * (v1.x * e1.y - v1.y * e1.x))), vec2(dot(q2, q2), s * (v2.x * e2.y - v2.y * e2.x)));
+  return -sqrt(d.x) * sign(d.y);
+}
+
+// A leaf from its base, pointing at azimuth az and elevation el: a thin, cupped vesica.
+float leaf(vec3 p, vec3 base, float az, float el, float L, float W){
+  vec3 q = p - base;
+  q.xz = rot(az) * q.xz;
+  q.xy = rot(el) * q.xy;
+  q.x -= L * 0.5;
+  q.y -= 0.9 * q.z * q.z / W - 0.12 * q.x * q.x / L;
+  float b = L * 0.5, w = W * 0.5;
+  float r = (b * b / w + w) * 0.5, d = (b * b / w - w) * 0.5;
+  vec2 e = vec2(sdVesica(vec2(q.z, q.x), r, d), abs(q.y) - 0.014);
+  return (min(max(e.x, e.y), 0.0) + length(max(e, 0.0))) * 0.75 - 0.008;
+}
+
+// A regular pyramid of n sides, standing on y = 0: the polytopal tier of the fir.
+float pyramid(vec3 q, float R, float h, float n){
+  float sec = 6.2831853 / n;
+  float a = mod(atan(q.z, q.x) + sec * 0.5, sec) - sec * 0.5;
+  float x = length(q.xz) * cos(a);
+  float rc = R * cos(3.14159265 / n);
+  return sdTri(vec2(x, q.y), vec2(-rc, 0.0), vec2(rc, 0.0), vec2(0.0, h));
+}
+
+vec2 un(vec2 a, vec2 b){ return a.x < b.x ? a : b; }
+
+vec2 plant(vec3 p){
+  if (stage < 0.5) {
+    // Sprout: a seed, a short stem, two cotyledons; the shoot sways.
+    float sway = (0.16 - 0.08 * cert) * sin(t * 1.4);
+    vec3 base = vec3(0.0, -0.4, 0.0);
+    vec2 d = vec2(sdEllipsoid(p - vec3(0.0, -0.6, 0.0), vec3(0.42, 0.28, 0.36)), 2.0);
+    vec3 q = p - base;
+    q.xy = rot(sway * clamp(q.y / 0.55, 0.0, 1.0)) * q.xy;
+    q += base;
+    vec3 top = vec3(0.0, 0.14, 0.0);
+    d = un(d, vec2(sdCapsule(q, base, top, 0.05), 1.0));
+    float flap = 0.06 * sin(t * 1.9 + 1.0);
+    d = un(d, vec2(leaf(q, top, 0.0, 0.38 + flap, 0.68, 0.38), 0.0));
+    d = un(d, vec2(leaf(q, top, 3.14159, 0.5 - flap, 0.58, 0.34), 0.0));
+    return d;
+  }
+  if (stage < 1.5) {
+    // Sapling: a bending stem with a leaf for each minor version, at the golden angle.
+    float sway = 0.05 * sin(t * 1.1);
+    vec3 q = p; q.xy = rot(sway * clamp((q.y + 0.95) / 1.8, 0.0, 1.0)) * q.xy;
+    q.x -= 0.05 * sin(q.y * 2.2 + 0.6);
+    vec2 d = vec2(sdCapsule(q, vec3(0.0, -0.95, 0.0), vec3(0.0, 0.82, 0.0), 0.042), 1.0);
+    float n = min(1.0 + rings, 7.0);
+    for (int i = 0; i < 7; i++) {
+      float fi = float(i);
+      if (fi >= n) break;
+      float k = n < 1.5 ? 0.5 : fi / (n - 1.0);
+      float y = -0.62 + k * 1.2;
+      float el = 0.48 + 0.09 * sin(t * 1.3 + fi * 1.7);
+      d = un(d, vec2(leaf(q, vec3(0.0, y, 0.0), fi * 2.39996 + 0.4, el, mix(0.86, 0.56, k), mix(0.46, 0.32, k)), 0.0));
+    }
+    d = un(d, vec2(leaf(q, vec3(0.0, 0.8, 0.0), 0.0, 1.3, 0.32, 0.2), 0.0));
+    return d;
+  }
+  // Evergreen: hexagonal tiers on a trunk, a tier for each major version up to five.
+  vec2 d = vec2(sdCapsule(p, vec3(0.0, -0.98, 0.0), vec3(0.0, -0.5, 0.0), 0.085), 1.0);
+  float n = min(2.0 + rings, 5.0);
+  for (int i = 0; i < 5; i++) {
+    float fi = float(i);
+    if (fi >= n) break;
+    float k = fi / (n - 1.0);
+    vec3 q = p - vec3(0.0, -0.64 + k * 1.02, 0.0);
+    q.xz = rot(fi * 0.5236 + 0.06 * sin(t * 0.9 + fi * 1.3)) * q.xz;
+    d = un(d, vec2(pyramid(q, mix(0.82, 0.4, k), mix(0.74, 0.6, k), 6.0), 0.0));
+  }
+  return d;
+}
+
+vec2 gem(vec3 p){
   if (stage < 0.5) {
     float a = 0.1 * (1.0 - 0.7 * cert);
     float d = length(p * vec3(1.0, 0.9, 1.0)) - 0.68;
     d += a * sin(3.1 * p.x + t * 1.3) * sin(2.7 * p.y - t * 0.9) * sin(3.3 * p.z + t * 0.7);
-    return d * 0.8;
+    return vec2(d * 0.8, 0.0);
   }
   if (stage < 1.5) {
     float r = 0.2 * (1.0 - 0.6 * cert) + 0.05;
-    return sdOct(p, 0.98 - r * 1.6) - r;
+    return vec2(sdOct(p, 0.98 - r * 1.6) - r, 0.0);
   }
-  return min(sdBox(p, vec3(0.44)), sdOct(p, 0.84));
+  return vec2(min(sdBox(p, vec3(0.44)), sdOct(p, 0.84)), 0.0);
+}
+
+// Scale and centre each figure in its frame: x is object units per view unit, y the figure's middle.
+vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.8, -0.18) : vec2(1.04, 0.0); }
+
+vec2 map(vec3 p){
+  p.yz = rot(-TILT) * p.yz;
+  p.xz = rot(spin + (kind < 0.5 ? 0.0 : 0.5)) * p.xz;
+  vec2 f = fit();
+  p = p * f.x + vec3(0.0, f.y, 0.0);
+  vec2 d = kind < 0.5 ? gem(p) : plant(p);
+  return vec2(d.x / f.x, d.y);
 }
 vec3 normal(vec3 p){
   vec2 e = vec2(0.001, 0.0);
-  return normalize(vec3(map(p + e.xyy) - map(p - e.xyy), map(p + e.yxy) - map(p - e.yxy), map(p + e.yyx) - map(p - e.yyx)));
+  return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x));
 }
 // Thin film, as in the mother of pearl in material-tiles.
 vec3 nacre(float d, float c){ vec3 r = 0.5 + 0.5 * cos(6.2831853 * 2.0 * 1.53 * d * c / vec3(0.65, 0.54, 0.46)); return r * r; }
+
 void main(){
   vec3 ro = vec3(0.0, 0.0, 2.6);
   vec3 rd = normalize(vec3(uv * 0.42, -1.0));
-  float d, s = 0.0, dmin = 1e3; bool hit = false;
-  for (int i = 0; i < 90; i++) {
-    d = map(ro + rd * s);
-    dmin = min(dmin, d);
-    if (d < 0.0008) { hit = true; break; }
-    s += d;
+  vec2 h; float s = 0.0, dmin = 1e3; bool hit = false;
+  for (int i = 0; i < 110; i++) {
+    h = map(ro + rd * s);
+    dmin = min(dmin, h.x);
+    if (h.x < 0.0008) { hit = true; break; }
+    s += h.x;
     if (s > 5.0) break;
   }
   float alpha = hit ? 1.0 : smoothstep(px * 1.5, 0.0, dmin);
-  if (alpha <= 0.0) { o = vec4(0.0); return; }
-  vec3 p = ro + rd * s;
-  vec3 n = normal(p), v = -rd;
-  float ndv = clamp(dot(n, v), 0.0, 1.0);
-  vec3 L = normalize(vec3(-0.5, 0.8, 0.6));
-  float diff = clamp(dot(n, L), 0.0, 1.0);
-  vec3 body = mix(mix(lo, mid, 0.55), hi, diff * 0.7);
-  body = mix(body, hi, pow(ndv, 3.0) * 0.35);
-  float ct = sqrt(1.0 - (1.0 - ndv * ndv) / (1.53 * 1.53));
-  vec3 film = nacre(0.38 + 0.12 * sin(dot(p, vec3(3.0, 2.0, 1.0)) + t * 0.4), ct);
-  film = clamp(film / max(dot(film, vec3(0.3333)), 0.05), 0.6, 1.5);
-  float iri = stage < 0.5 ? 0.12 : stage < 1.5 ? 0.25 : 0.42;
-  vec3 col = mix(body, body * film, iri);
-  float fres = pow(1.0 - ndv, 3.0);
-  vec3 refl = reflect(rd, n);
-  vec3 env = mix(lo * 0.5, hi * 1.2 + 0.15, smoothstep(-0.3, 0.8, refl.y));
-  col = mix(col, env * mix(vec3(1.0), film, iri), fres * 0.7);
-  vec3 h = normalize(L + v);
-  col += pow(clamp(dot(n, h), 0.0, 1.0), stage < 0.5 ? 40.0 : stage < 1.5 ? 90.0 : 220.0) * (stage > 1.5 ? 1.4 : 0.9);
-  o = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
+  vec3 col = vec3(0.0);
+  if (alpha > 0.0) {
+    vec3 p = ro + rd * s;
+    vec3 n = normal(p), v = -rd;
+    float ndv = clamp(dot(n, v), 0.0, 1.0);
+    vec3 L = normalize(vec3(-0.5, 0.8, 0.6));
+    float diff = clamp(dot(n, L), 0.0, 1.0);
+    vec3 base = h.y > 1.5 ? mix(lo, mid, 0.35) : h.y > 0.5 ? lo * 0.8 : mid;
+    vec3 body = mix(mix(lo, base, 0.6), mix(base, hi, 0.55), diff * 0.85 + 0.1);
+    body = mix(body, hi, pow(ndv, 3.0) * 0.25);
+    // Light through a thin leaf, seen from the shaded side.
+    if (kind > 0.5 && h.y < 0.5 && stage < 1.5) body += hi * 0.35 * clamp(dot(-n, L), 0.0, 1.0);
+    float ct = sqrt(1.0 - (1.0 - ndv * ndv) / (1.53 * 1.53));
+    vec3 film = nacre(0.38 + 0.12 * sin(dot(p, vec3(3.0, 2.0, 1.0)) + t * 0.4), ct);
+    film = clamp(film / max(dot(film, vec3(0.3333)), 0.05), 0.6, 1.5);
+    float iri = stage < 0.5 ? 0.12 : stage < 1.5 ? 0.22 : 0.34;
+    col = mix(body, body * film, iri);
+    float fres = pow(1.0 - ndv, 3.0);
+    vec3 refl = reflect(rd, n);
+    vec3 env = mix(lo * 0.5, hi * 1.2 + 0.15, smoothstep(-0.3, 0.8, refl.y));
+    col = mix(col, env * mix(vec3(1.0), film, iri), fres * 0.6);
+    vec3 hv = normalize(L + v);
+    col += pow(clamp(dot(n, hv), 0.0, 1.0), stage < 0.5 ? 40.0 : stage < 1.5 ? 70.0 : 160.0) * (stage > 1.5 ? 1.1 : 0.7);
+    col = clamp(col, 0.0, 1.0) * alpha;
+  }
+  // One quiet twinkle at the evergreen's tip, a little brighter for each major version.
+  if (stage > 1.5) {
+    vec2 f = fit();
+    float top = kind < 0.5 ? 0.84 : (0.98 - f.y) / f.x;
+    vec3 a = vec3(0.0, top, 0.0);
+    a.yz = rot(TILT) * a.yz;
+    vec2 tip = a.xy / ((ro.z - a.z) * 0.42);
+    vec2 d = (uv - tip) / 0.22;
+    float glow = max(0.0, 1.0 - length(d));
+    float star = glow * glow * (0.04 / (abs(d.x) + 0.04) + 0.04 / (abs(d.y) + 0.04)) * 0.5;
+    star *= pow(0.5 + 0.5 * sin(t * 1.6), 8.0) * (0.55 + 0.1 * min(rings, 3.0));
+    col += vec3(star);
+    alpha = max(alpha, clamp(star, 0.0, 1.0));
+  }
+  o = vec4(col, alpha);
 }`;
 
 const ATLAS = 256;
@@ -414,16 +533,36 @@ function initGL() {
   const loc = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  uniforms = Object.fromEntries(['t', 'stage', 'cert', 'px', 'hi', 'mid', 'lo'].map((u) => [u, gl.getUniformLocation(prog, u)]));
+  uniforms = Object.fromEntries(
+    ['t', 'spin', 'kind', 'stage', 'cert', 'rings', 'px', 'hi', 'mid', 'lo'].map((u) => [u, gl.getUniformLocation(prog, u)]),
+  );
   return gl;
 }
 
 const stageIndex = { sprout: 0, sapling: 1, evergreen: 2 };
 const vec = (h) => rgb(h).map((v) => v / 255);
+const TURN = Math.PI * 2;
 
-function drawShaderGems(time) {
-  if (!initGL()) return;
+// A gem turns while it, or the row it sits in, is hovered, and settles back to rest after.
+function updateSpin(canvas, dt) {
+  const host = canvas.closest('.post-item, .series-part, .stage-card, .ladder-step, .grow-stage, td') ?? canvas;
+  const hovered = state.motion && host.matches(':hover');
+  canvas.spinSpeed = hovered ? Math.min((canvas.spinSpeed ?? 0) + dt * 6, 2.4) : 0;
+  let spin = canvas.spin ?? 0;
+  if (hovered) spin += canvas.spinSpeed * dt;
+  else {
+    const rest = Math.round(spin / TURN) * TURN;
+    spin += (rest - spin) * Math.min(1, dt * 6);
+    if (Math.abs(rest - spin) < 0.002) spin = 0;
+  }
+  canvas.spin = spin;
+  return hovered || spin !== 0;
+}
+
+function drawShaderGems(time, dt) {
+  if (!initGL()) return false;
   const groups = new Map();
+  let turning = false;
   for (const canvas of shaderGems) {
     if (!canvas.isConnected) {
       shaderGems.delete(canvas);
@@ -433,7 +572,9 @@ function drawShaderGems(time) {
     if (box.bottom < 0 || box.top > innerHeight || box.width === 0) continue;
     const size = Math.round(box.width * devicePixelRatio);
     if (canvas.width !== size) canvas.width = canvas.height = size;
-    const key = `${canvas.dataset.key}|${size}`;
+    const moving = updateSpin(canvas, dt);
+    turning ||= moving;
+    const key = moving ? canvas : `${canvas.dataset.key}|${size}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(canvas);
   }
@@ -446,8 +587,11 @@ function drawShaderGems(time) {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uniforms.t, time / 1000);
+    gl.uniform1f(uniforms.spin, first.spin ?? 0);
+    gl.uniform1f(uniforms.kind, first.dataset.kind === 'plant' ? 1 : 0);
     gl.uniform1f(uniforms.stage, stageIndex[g.stage]);
     gl.uniform1f(uniforms.cert, g.certainty);
+    gl.uniform1f(uniforms.rings, g.rings);
     gl.uniform1f(uniforms.px, (2 * 2.6 * 0.42) / s);
     gl.uniform3fv(uniforms.hi, vec(pal.hi));
     gl.uniform3fv(uniforms.mid, vec(pal.mid));
@@ -459,14 +603,19 @@ function drawShaderGems(time) {
       ctx.drawImage(glCanvas, 0, ATLAS - s, s, s, 0, 0, canvas.width, canvas.height);
     }
   }
+  return turning;
 }
 
-// About 30 frames a second while moving; one frame after a change while still.
+// About 30 frames a second at rest, 60 while something turns, and one frame after a
+// change when motion is off. With motion off, the figures hold a pose and nothing turns.
 let last = 0;
 let dirty = true;
+let turning = false;
 function loop(now) {
-  if ((state.motion && now - last > 33) || dirty) {
-    drawShaderGems(state.motion ? now : 4000);
+  const due = state.motion && now - last > (turning ? 15 : 33);
+  if (due || dirty) {
+    const dt = Math.min((now - last) / 1000, 0.1);
+    turning = drawShaderGems(state.motion ? now : 4000, dt);
     last = now;
     dirty = false;
   }
@@ -501,10 +650,11 @@ export function renderGem(el) {
   el.style.setProperty('--gem-mid', pal.mid);
   el.style.setProperty('--gem-lo', pal.lo);
   const concept = el.closest('[data-fixed-concept]')?.dataset.fixedConcept ?? state.concept;
-  if (concept === 'shader') {
+  if (concept === 'shader' || concept === 'plant') {
     el.innerHTML = '';
     const canvas = document.createElement('canvas');
-    canvas.dataset.key = `${g.stage}|${g.rings}|${state.palette}`;
+    canvas.dataset.kind = concept === 'plant' ? 'plant' : 'gem';
+    canvas.dataset.key = `${concept}|${g.stage}|${g.rings}|${state.palette}`;
     canvas.dataset.growth = JSON.stringify(g);
     canvas.setAttribute('aria-hidden', 'true');
     el.append(canvas);
@@ -519,40 +669,37 @@ export function renderGem(el) {
 
 export function renderAll(root = document) {
   root.querySelectorAll('.gem').forEach(renderGem);
-  root.querySelectorAll('[data-version-text]').forEach((el) => {
-    const gem = el.parentElement.querySelector('.gem');
-    const version = gem && versionFor(gem);
-    el.textContent = version ? `v${version}` : '';
-  });
-  root.querySelectorAll('[data-stage-text]').forEach((el) => {
-    const gem = el.parentElement.querySelector('.gem');
-    const g = gem && getGrowth(versionFor(gem));
-    el.textContent = g ? g.stage : '';
-  });
 }
 
 /* ---------- tooltip ---------- */
 
+// The tooltip stays on screen: it is clamped to the viewport's sides and flips below
+// the gem when there is no room above.
 function tooltip() {
   const tip = document.createElement('div');
   tip.className = 'gem-tip';
   tip.setAttribute('role', 'tooltip');
   document.body.append(tip);
+  const MARGIN = 8;
   document.addEventListener('pointerover', (e) => {
     const gem = e.target.closest?.('.gem');
     if (!gem) return;
     const g = getGrowth(versionFor(gem));
     tip.innerHTML = g
-      ? `<span class="gem-tip-stage" style="color:${palettes[state.palette][g.stage].mid}">${g.stage}</span> v${g.version}<br><span class="gem-tip-reads">${stageLabels[g.stage].reads}</span>`
-      : 'no version yet';
+      ? `<span class="gem-tip-stage" style="--stage:${palettes[state.palette][g.stage].mid}">${g.stage}</span> <span class="gem-tip-version">v${g.version}</span><br><span class="gem-tip-reads">${stageLabels[g.stage].reads}</span>`
+      : gem.closest('.is-planned') ? 'forthcoming' : 'no version yet';
     const box = gem.getBoundingClientRect();
-    tip.style.left = `${box.left + box.width / 2 + scrollX}px`;
-    tip.style.top = `${box.top + scrollY - 8}px`;
+    const { width, height } = tip.getBoundingClientRect();
+    const below = box.top - height - MARGIN * 2 < 0;
+    const x = Math.min(Math.max(box.left + box.width / 2, width / 2 + MARGIN), innerWidth - width / 2 - MARGIN);
+    tip.style.left = `${x}px`;
+    tip.style.top = `${below ? box.bottom + MARGIN : box.top - MARGIN}px`;
+    tip.classList.toggle('is-below', below);
     tip.classList.add('is-open');
   });
-  document.addEventListener('pointerout', (e) => {
-    if (e.target.closest?.('.gem')) tip.classList.remove('is-open');
-  });
+  const close = () => tip.classList.remove('is-open');
+  document.addEventListener('pointerout', (e) => e.target.closest?.('.gem') && close());
+  addEventListener('scroll', close, { passive: true });
 }
 
 /* ---------- growing: publish a revision ---------- */
@@ -618,9 +765,7 @@ export function init() {
     if (input.type === 'checkbox') input.checked = state[key];
     else if (input.value === state[key]) input.checked = true;
     input.addEventListener('change', () => {
-      if (key === 'placement') lab.dataset.placement = input.value;
-      else if (key === 'stageword') lab.dataset.stageword = input.checked ? 'on' : 'off';
-      else state[key] = input.type === 'checkbox' ? input.checked : input.value;
+      state[key] = input.type === 'checkbox' ? input.checked : input.value;
       sync();
     });
   });

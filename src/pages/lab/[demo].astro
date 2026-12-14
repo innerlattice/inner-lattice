@@ -28,24 +28,26 @@ const stages = [
 ---
 
 <Base title="growth gems lab" description="Prototypes of the marks that show how established an article is.">
-  <div class="growth-lab" data-concept="certainty" data-placement="hung" data-stageword="off" data-motion="on">
+  <div class="growth-lab" data-concept="plant" data-motion="on">
     <header class="tag-header">
       <p class="tag-label">lab · prototype</p>
       <h1>growth gems</h1>
       <p class="series-description">
-        A mark for how established an article is, read from its version. Form follows certainty, as in the
-        Lilapunk design language: a sprout is wavy and organic, a sapling is a softened polytope, and an
-        evergreen is a crisp, faceted one. Luminance and shape carry the stage, so hue stays free.
+        A mark for how established an article is, read from its version: a sprout, a sapling, or an evergreen.
+        Form follows certainty, as in the Lilapunk design language: the sprout and sapling are soft, living
+        shapes, and the evergreen is crisp and polytopal. Each figure moves a little at rest and turns when
+        you hover it or its row. Hover the figure itself for its stage, version, and meaning.
       </p>
     </header>
 
     <form class="lab-controls" onsubmit="return false">
       <fieldset>
         <legend>concept</legend>
+        <label><input type="radio" name="concept" value="plant" data-control="concept" /> botanical 3D</label>
+        <label><input type="radio" name="concept" value="botanical" data-control="concept" /> botanical, flat</label>
+        <label><input type="radio" name="concept" value="shader" data-control="concept" /> gem 3D</label>
         <label><input type="radio" name="concept" value="certainty" data-control="concept" /> certainty</label>
-        <label><input type="radio" name="concept" value="botanical" data-control="concept" /> botanical</label>
         <label><input type="radio" name="concept" value="crystal" data-control="concept" /> crystal</label>
-        <label><input type="radio" name="concept" value="shader" data-control="concept" /> shader</label>
       </fieldset>
       <fieldset>
         <legend>palette</legend>
@@ -54,16 +56,9 @@ const stages = [
         <label><input type="radio" name="palette" value="rosepine" data-control="palette" /> rosé pine</label>
       </fieldset>
       <fieldset>
-        <legend>in lists</legend>
-        <label><input type="radio" name="placement" value="hung" data-control="placement" checked /> hung in the margin</label>
-        <label><input type="radio" name="placement" value="inline" data-control="placement" /> before the title</label>
-        <label><input type="radio" name="placement" value="meta" data-control="placement" /> with the date</label>
-      </fieldset>
-      <fieldset>
         <legend>options</legend>
         <label><input type="checkbox" data-control="motion" /> motion</label>
         <label><input type="checkbox" data-control="samples" /> sample versions for unversioned posts</label>
-        <label><input type="checkbox" data-control="stageword" /> stage name on the article</label>
       </fieldset>
     </form>
 
@@ -85,7 +80,7 @@ const stages = [
 
     <section class="lab-section">
       <h2 class="lab-h">certainty within a stage</h2>
-      <p class="lab-note">The count that sets the stage (patch, minor or major) firms the form further: a sprout's outline calms, a sapling's corners sharpen, and an evergreen gains facets and sparkles.</p>
+      <p class="lab-note">The count that sets the stage grows the figure within it: a sprout sways less as patches add up, a sapling gains a leaf for each minor version, and an evergreen gains a tier for each major one, up to five.</p>
       <div class="ladder">
         {ladder.map((v) => (
           <span class="ladder-step"><span class="gem gem--md" data-version={v}></span><code>{v}</code></span>
@@ -119,9 +114,9 @@ const stages = [
       <table class="compare">
         <thead><tr><th></th>{stages.map((s) => <th>{s.name}</th>)}<th>at text size</th></tr></thead>
         <tbody>
-          {['certainty', 'botanical', 'crystal', 'shader'].map((concept) => (
+          {['plant', 'botanical', 'shader', 'certainty', 'crystal'].map((concept) => (
             <tr data-fixed-concept={concept}>
-              <th>{concept}</th>
+              <th>{({ plant: 'botanical 3D', botanical: 'botanical, flat', shader: 'gem 3D' } as Record<string, string>)[concept] ?? concept}</th>
               {stages.map((s) => <td><span class="gem gem--lg" data-version={s.version}></span></td>)}
               <td class="small-run">{stages.map((s) => <span class="gem" data-version={s.version}></span>)}</td>
             </tr>
@@ -136,15 +131,10 @@ const stages = [
         {posts.slice(0, 9).map((post) => (
           <li class="post-item">
             <a href={`/${post.id}`} class="post-title">
-              <span class="gem gem--hung" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
-              <span class="gem gem--inline" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
               {post.data.title}
             </a>{' '}
             <span class="post-meta">
-              <span class="meta-gem">
-                <span class="gem" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
-                <span class="version" data-version-text></span>
-              </span>
+              <span class="gem" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
               <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{' '}
               <span class="tags">
                 {post.data.tags.map((tag) => (
@@ -164,21 +154,16 @@ const stages = [
           part.post ? (
             <li class="post-item">
               <a href={`/${part.post.id}`} class="post-title">
-                <span class="gem gem--hung" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
-                <span class="gem gem--inline" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
                 {part.title}
               </a>{' '}
               <span class="post-meta">
-                <span class="meta-gem">
-                  <span class="gem" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
-                  <span class="version" data-version-text></span>
-                </span>
+                <span class="gem" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
                 <time datetime={part.post.data.date.toISOString()}>{formatDate(part.post.data.date)}</time>
               </span>
             </li>
           ) : (
             <li class="post-item is-planned">
-              <span class="post-title"><span class="gem gem--hung"></span><span class="gem gem--inline"></span>{part.title}</span> <span class="post-meta">forthcoming</span>
+              <span class="post-title">{part.title}</span> <span class="post-meta"><span class="gem"></span>forthcoming</span>
             </li>
           ),
         )}
@@ -192,11 +177,7 @@ const stages = [
           <h1>{post.data.title}</h1>
           <div class="post-meta">
             <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{' '}
-            <span class="article-gem">
-              <span class="gem gem--article" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
-              <span class="stage-word" data-stage-text></span>
-              <span class="version" data-version-text></span>
-            </span>
+            <span class="gem" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
             <span class="tags">
               {post.data.tags.map((tag) => (
                 <><a class="tag" href={`/tags/${getTagSlug(tag)}`}>{tag}</a>{' '}</>
@@ -297,8 +278,10 @@ const stages = [
 
   /* ---------- the gem ---------- */
 
+  /* Above the card's stretched link, as the tags are, so the gem can show its own tooltip. */
   .gem {
     position: relative;
+    z-index: var(--z-above-link);
     display: inline-block;
     flex: none;
     width: var(--gem-size);
@@ -361,7 +344,7 @@ const stages = [
   /* ---------- tooltip ---------- */
 
   .gem-tip {
-    position: absolute;
+    position: fixed;
     z-index: 50;
     transform: translate(-50%, calc(-100% + 4px));
     padding: var(--spacing-xs) var(--spacing-sm);
@@ -383,9 +366,22 @@ const stages = [
     transform: translate(-50%, -100%);
   }
 
+  .gem-tip.is-below {
+    transform: translate(-50%, -4px);
+  }
+
+  .gem-tip.is-below.is-open {
+    transform: translate(-50%, 0);
+  }
+
   .gem-tip-stage {
     font-weight: 600;
-    filter: brightness(0.85);
+    color: color-mix(in oklch, var(--stage) 70%, var(--color-text));
+  }
+
+  .gem-tip-version {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
   }
 
   .gem-tip-reads {
@@ -601,47 +597,13 @@ const stages = [
 
   /* ---------- placements ---------- */
 
-  .gem--hung,
-  .gem--inline,
-  .meta-gem {
-    display: none;
+  .mock .post-meta > .gem,
+  .mock-article .post-meta > .gem {
+    --gem-size: 1.25em;
   }
 
-  [data-placement='hung'] .gem--hung {
-    display: inline-block;
-    position: absolute;
-    left: calc(-1 * var(--spacing-xs) - 0.5em);
-    top: calc(var(--spacing-md) + 0.2em);
-  }
-
-  [data-placement='inline'] .gem--inline {
-    display: inline-block;
-    margin-right: 0.4em;
-  }
-
-  [data-placement='meta'] .meta-gem {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-  }
-
-  .meta-gem .gem,
-  .article-gem .gem {
-    --gem-size: 1.1em;
-  }
-
-  .article-gem {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-xs);
-  }
-
-  .stage-word {
-    display: none;
-  }
-
-  [data-stageword='on'] .stage-word {
-    display: inline;
+  .mock .post-meta > .gem:first-child {
+    margin-right: calc(var(--spacing-sm) - var(--spacing-md));
   }
 
   .mock-article {
@@ -663,11 +625,6 @@ const stages = [
   @media (max-width: 640px) {
     .stage-row {
       grid-template-columns: 1fr;
-    }
-
-    [data-placement='hung'] .gem--hung {
-      position: static;
-      margin-right: 0.4em;
     }
   }
 </style>
