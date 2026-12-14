@@ -2,8 +2,8 @@
 title: "Untying core beliefs"
 description: "How core beliefs form from a few salient memories and run every appraisal, and a procedure for untying them at the root by two routes, memory and love, with the capacities each route needs."
 date: 2026-12-14T02:05:00-05:00
-updated: 2026-12-14T08:22:00-05:00
-version: "0.1.1"
+updated: 2026-12-14T08:45:00-05:00
+version: "0.1.2"
 tags: ["inner-work", "parts-work", "emotion", "memory-reconsolidation", "consciousness"]
 ---
 
@@ -52,7 +52,7 @@ Use it whenever you notice you're out of flow, stuck, or frustrated.
 
 **The test** comes later: in a similar situation, does the same charge arise, and does your behavior change? If it doesn't, the loop runs again, a layer deeper.
 
-The procedure is the one move from [Knots across depths](/knots-across-depths#the-one-move) at schematic depth: notice (steps 1 to 2), pause and listen (3), meet it with a live contradiction (4), and check whether it updated (5 and the test).
+The procedure applies the technique from [Knots across depths](/knots-across-depths#one-technique) at schematic depth: notice (steps 1 to 2), pause and listen (3), meet it with a live contradiction (4), and check whether it updated (5 and the test).
 
 The terms used here, such as highest excitement, natural flow, possibility space, and distorted anxiety, are defined in the [glossary of Aya's process](/following-excitement-through-resistance#glossary).
 

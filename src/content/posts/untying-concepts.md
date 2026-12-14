@@ -2,8 +2,8 @@
 title: "Untying concepts"
 description: "A reusable method for finding the knots a culture hands down and untying them: four root moves that freeze most knots, an entry template, entry criteria, and how to lay a catalog out as a ladder readers can climb from their own starting point."
 date: 2026-12-14T02:09:00-05:00
-updated: 2026-12-14T08:22:00-05:00
-version: "0.2.0"
+updated: 2026-12-14T08:45:00-05:00
+version: "0.2.1"
 tags: ["ontology", "philosophy", "language", "hegel", "inner-work"]
 ---
 
@@ -39,7 +39,7 @@ Every entry in a catalog uses these fields. Knot, untying, lineage, and practice
 | **Untying** | The rectified view: the lost nuance restored, carrying the kept truth with it | Freedom is being at home with yourself in what is other. |
 | **Root move** | Which of the four root moves froze it | Boundary-freezing (externalization) |
 | **Lineage** | Who saw it before, so readers can go deeper | Hegel |
-| **Practice** | A small, concrete act that follows the one move: notice the pattern while it's active, pause the automatic response, meet it with a live contradiction, and check whether the charge drops | When you're activated, ask "what of mine is this showing me?" |
+| **Practice** | A small, concrete act that applies the [untying technique](/knots-across-depths#one-technique): notice the pattern while it's active, pause the automatic response, meet it with a live contradiction, and check whether the charge drops | When you're activated, ask "what of mine is this showing me?" |
 | **Unlocked when** | An observable sign it's integrated, not just understood. If it never unlocks, the knot is probably stored deeper, in core beliefs or the body, and needs work at that level. | Triggers start to feel like information instead of attacks. |
 | **Overshoot** | The new knot the untying becomes if it freezes | "Every harm is my own projection, so boundaries are wrong." |
 | **Prerequisites** | Entries that need to settle first | Suffering as information |

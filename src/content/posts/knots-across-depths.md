@@ -1,111 +1,112 @@
 ---
 title: "Knots across depths"
-description: "What a knot is and what it means to untie one, the four depths a knot can be held at, from concepts and words down to core beliefs and the body, and the one move that unties knots at every depth."
+description: "What a knot is and what it means to untie one, the four depths where knots exist, from concepts and words down to core beliefs and the body, and one technique for untying knots at every depth."
 date: 2026-12-14T02:10:00-05:00
-updated: 2026-12-14T08:22:00-05:00
-version: "0.2.0"
+updated: 2026-12-14T08:41:00-05:00
+version: "0.3.0"
 tags: ["consciousness", "ontology", "language", "inner-work", "philosophy"]
 ---
 
-A **knot** is a default that blocks understanding: a view that once fit some situation, froze, and now runs automatically wherever that situation seems to come up. Some knots are cultural, absorbed from language and society before anyone thinks to question them. Others are personal: a few strong experiences, often in childhood, fused into a core belief that keeps running as a loop.
+A **knot** is a default that blocks understanding: a view that fit one situation, stayed fixed, and that you now apply automatically whenever a similar situation seems to come up. You absorb some knots from your culture, through its language and customs, before you think to question them. Others are personal: from a few strong experiences, often in childhood, you drew one conclusion, and you keep applying it as a core belief.
 
-Knots matter because they work below reflection. A knot decides what you notice, which meaning a word has for you, how you feel when someone uses that word, and what your body does before you've thought anything at all. From the inside, a knot feels like how things are, so arguing with it rarely helps, and the same confusion or suffering keeps coming back in new forms. Knots also tangle together, so loosening one at the root loosens everything grown around it.
+Knots matter because you act on them without reflecting. Because of a knot, you notice some things and miss others, hear one meaning in a word, feel a particular way when someone uses that word, and brace or freeze before you've thought anything at all. From the inside, a knot seems like how things are, so arguing with it rarely helps, and the same confusion or suffering returns in new forms. Knots also depend on each other: when you untie one, the beliefs you built on it lose their support.
 
-**Untying** a knot restores what it lost. Every knot holds a true moment taken for the whole: a part of something living, pinned in place and treated as complete. Hegel called the power that pins things *Verstand* (Understanding), and the power that sees the whole movement again *Vernunft* (Reason). Untying puts the pinned moment back into motion. That's why an untying is never a plain reversal, which would only be a new knot. It keeps what the knot got right and carries it into a fuller view.
+**Untying** a knot means recovering what the knot leaves out. Every knot contains something true, taken for the whole: one part of a living process, fixed in place and treated as complete. Hegel called the capacity to fix things in this way *Verstand* (Understanding), and the capacity to grasp the whole process again *Vernunft* (Reason). A plain reversal would only fix the opposite part in place and make a new knot. An untying keeps what the knot got right and places it inside the fuller view.
 
 **Untying** is the public word: legible, physical, easy to share. **Rectification** is the technical word for what an untying actually does. It comes from Latin *rectus*, straight or right, plus *facere*, to make, so it literally means making straight what was bent. Confucius's *zhengming*, the rectification of names, is the classic version: words made to fit reality again, so speech and action can follow.
 
-Knots are held at different depths, from concepts and words down to core beliefs and the body. This post maps the depths, and the rest of the series takes them one at a time. Every depth unties with the same move: notice the frozen pattern, pause the automatic response, meet the pattern with a live contradiction, and let the knot update.
+Knots exist at four depths, from concepts and words down to core beliefs and the body. This post describes the four depths and how to untie knots at each. At every depth, untying uses the same technique: notice the knot while it's active, pause your automatic response, meet the knot with a live contradiction, and check whether the knot changes.
 
 ## Terms
 
 | Term | Meaning |
 | --- | --- |
-| **Knot** | A default that blocks understanding. The general category, cultural or personal. |
-| **Inversion** | One kind of knot: a word or idea whose meaning drifted, through popularization or criticism, until it points almost the opposite way. "Individual" once meant undivided. Every inversion is a knot, but not every knot is an inversion. |
-| **Untying** (rectification) | The move that restores the lost nuance. Never a plain reversal. |
-| **Kept truth** | What the knot got right. An untying carries it forward, which is what makes it a sublation and not a negation. For a personal knot, it's usually that the belief once protected you. |
-| **Overshoot** | The new knot an untying turns into if it freezes in turn. |
-| **Depth** | How far down the processing of experience a knot is held, from deliberate concepts to the body. |
-| **Level** | How widely a knot is shared: universal (in the concept itself), particular (in a culture or subculture), or individual (in one person). |
+| **Knot** | A default that blocks understanding, absorbed from a culture or formed from personal experience. |
+| **Inversion** | One kind of knot: a word or idea whose meaning drifted, through popularization or criticism, until it means almost the opposite. "Individual" once meant undivided. Every inversion is a knot, but not every knot is an inversion. |
+| **Untying** (rectification) | Recovering what a knot leaves out, while keeping what it got right. Never a plain reversal. |
+| **Kept truth** | What the knot got right. An untying keeps it, which makes the untying a sublation and not a negation. For a personal knot, the kept truth is usually that the belief once protected you. |
+| **Overshoot** | A new knot that forms when you hold an untying as rigidly as you held the original knot. |
+| **Depth** | Where a knot exists in the processing of experience, from deliberate concepts down to the body. |
+| **Level** | How widely the thing a knot distorts is shared: universal (a concept anyone can reach), particular (the words of a culture or subculture), or individual (one person's beliefs and body). |
 
 ## The pipeline
 
-To see where knots are held, follow what happens between something arriving and you responding to it:
+To see where knots exist, follow the steps between receiving a signal, such as a remark, and responding to it:
 
-1. **Signal.** Words and back-channel cues, like posture or tone.
-2. **Sense selection.** Each symbol gets a meaning, picked by fast appraisal from the senses memory holds.
-3. **Conceptual.** The meaning lands on a concept: a true universal, a blended category, or an inverted one.
-4. **Reflection.** Slow, deliberate evaluation of what this means and what to do.
-5. **Response.** Feeling, thought loops, or action.
-6. **Loop.** Action changes the world, which returns as new signal.
+1. **Signal.** You receive words and back-channel cues, such as posture or tone.
+2. **Sense selection.** You give each word or cue a meaning, choosing quickly and automatically among the senses you've learned for that word or cue.
+3. **Concept.** You match the meaning to a concept: an accurate universal, a blend of several concepts, or an inverted one.
+4. **Reflection.** You consider, slowly and deliberately, what the signal means and what to do.
+5. **Response.** You respond with a feeling, a loop of thoughts, or an action.
+6. **Loop.** Your response changes the situation, and you receive the changed situation as a new signal.
 
-The fast route runs from signal through appraisal to response, skipping concept and reflection. The slow route passes through both. They are two ends of one continuum of processing depth. "Appraisal" means the fast checks of Scherer's component process model; their deliberate version is reflection.
+You don't take every signal through every step. Dual-process theories in psychology distinguish two routes, at the two ends of a continuum of processing depth. On the fast route, you go from sense selection straight to a response, skipping the concept and reflection steps: you flinch at an insult before you've decided what you think of the speaker. On the slow route, you take all six steps. Klaus Scherer's component process model calls the automatic checks on the fast route *appraisals*: is this relevant, what will happen, can I cope? When you reflect, you ask the same questions deliberately.
 
 ## Four depths
 
-Each step of the pipeline reads from a store: a library of concepts, a lexicon of word senses, a graph of core beliefs, a repertoire of body patterns. Knots are held in these stores, and a knot's depth is the store it's held in.
+At each step of the pipeline you draw on a kind of memory, and knots exist in these memories. Sense selection draws on the mental lexicon, your store of word senses. The concept step draws on semantic memory, your general knowledge of concepts. Appraisal draws on core beliefs, which cognitive therapists call schemas. Bodily responses draw on procedural memory, your learned patterns of posture and movement. A knot's depth is the kind of memory it exists in.
 
-| Depth | Level | Example | Store |
+| Depth | Level | Example | Memory |
 | --- | --- | --- | --- |
-| **Conceptual** | Universal | Worth placed outside the self | Concept library |
-| **Associative** | Particular: a culture or subculture | "Rational" meaning cold calculation | Lexicon |
-| **Schematic** | Individual | "If I rest, I'm useless" | Core beliefs |
-| **Sensorimotor** | Individual | Chronic bracing | Body patterns |
+| **Conceptual** | Universal | Believing your worth comes from outside you | Semantic memory |
+| **Associative** | Particular: a culture or subculture | "Rational" meaning cold calculation | Mental lexicon |
+| **Schematic** | Individual | "If I rest, I'm useless" | Core beliefs (schemas) |
+| **Sensorimotor** | Individual | Chronic bracing | Procedural memory |
 
-The universal itself doesn't change; what varies is who holds the inversion. There are three possible holders:
+A universal concept doesn't change. What changes is how people read it, and a distorted reading can come from three sources:
 
-1. **Society,** encoded in the lexicon.
-2. **The other person,** in the sense they actually meant, or in the sense the listener assumes they meant.
-3. **The individual,** in their own reading or core belief.
+1. **A society,** through the word senses its members share.
+2. **The other person,** in the sense they meant, or in the sense you assume they meant.
+3. **You,** in your own reading or core belief.
 
-Untying a knot means finding which of these holds it, and reaching each one that does.
+To untie a knot, find each source of the distorted reading and correct the reading there.
 
-When receiving a communication, check in this order:
+When someone tells you something, check four things in order:
 
 1. **The signal:** the words and cues as given.
 2. **The sense the speaker meant.** Ask them when it's unclear.
-3. **The sense you picked,** and whether your own beliefs steered it.
-4. **The concept underneath,** and whether it's inverted.
+3. **The sense you picked,** and whether your own beliefs steered your choice.
+4. **The concept underneath,** and whether anyone's reading of it is inverted.
 
-## Direction and depth
+## Untying across depths
 
-- **Top-down.** A conceptual untying cascades as far as it lands. Knots installed through language can be reached through language.
-- **Bottom-up.** A somatic release changes appraisal. When the body stops bracing, the appraisal "can I cope?" comes out differently.
-- **Between scales.** A culture's lexicon installs knots in individuals before they can reflect. Individuals who untie knots coin words that change the lexicon. The lexicon is the collective's own artifact: people externalize meaning into words, the words harden into how things are, and the next generation absorbs those words.
+- **Top-down.** You can untie through language the knots you learned through language. When you untie a concept, the change reaches the deeper depths only if you feel the contradiction. If you only file the untying as information, the change stays conceptual.
+- **Bottom-up.** When your body releases a held pattern, your appraisals change: once you stop bracing, you answer "can I cope?" differently.
+- **Between people and culture.** Children learn a culture's words, and the knots in those words, before they can reflect on them. Adults who untie a knot coin new words, and as others adopt those words, the culture's lexicon changes. People make the lexicon: they give words meanings, come to treat those meanings as how things are, and teach the words to the next generation.
 
-An untying reaches as deep as it lands as a felt contradiction; filed as information, it stays conceptual. Fast-layer patterns can update through memory reconsolidation, but knots laid down through intense experience rarely yield to concepts alone.
+Through memory reconsolidation, you can update even fast, automatic patterns. A knot you formed through intense experience, though, rarely changes from an idea alone. To change it, you need to feel the contradiction while the memory is active.
 
-**Accretion** happens at every depth: in a society's legitimations, in the lexicon, in personal schemas, and in body patterns. A knot shapes what gets noticed, what's noticed becomes evidence, and new beliefs grow around the old one. Protective layers may need peeling before the root is reachable. Untying the root cascades through the tree, and a belief with two roots only weakens.
+Knots also accrete. Because of a knot, you notice what fits it and miss what doesn't. You then treat what you noticed as evidence, and you form new beliefs from that evidence, so supporting beliefs collect around the original knot. You may need to untie some of the supporting beliefs before you can reach the original. Once you untie the original, the supporting beliefs lose their basis and loosen too.
+
+Sometimes you formed one belief from two separate experiences. Working through one of those experiences weakens the belief; working through both dissolves the belief.
+
+Accretion is the same at every depth: a society builds justifications around its institutions, speakers add connotations to a word, a person forms beliefs around a core belief, and a body develops compensating patterns around a held one.
 
 ## Untying at each depth
 
-Each depth has a method, the general way to untie its knots, and a catalog of the particular knots found there.
+Each depth has a method for untying its knots and a catalog of the knots common at that depth. Conceptual and associative knots come from a shared culture, so readers in that culture can share one catalog. Schematic and sensorimotor knots come from a person's own history, so each person maps their own.
 
 | Depth | Untying | Traditions | Method | Catalog |
 | --- | --- | --- | --- | --- |
-| **Conceptual** | Follow the belief's own logic until it turns; restore the universal | Immanent critique; rectification of names | [Untying concepts](/untying-concepts) | [Catalog of concept knots](/catalog-of-concept-knots) |
-| **Associative** | Separate the senses a word carries; coin fresh terms | General semantics; disambiguation | [Untying words](/untying-words) | [Catalog of word knots](/catalog-of-word-knots) |
-| **Schematic** | Reactivate the memory and meet it with a vivid contradicting experience | Coherence therapy; IFS | [Untying core beliefs](/untying-core-beliefs) | Your own, mapped with Inner Graph (forthcoming) |
-| **Sensorimotor** | Notice the held pattern, pause the habit, let the body complete or release the pattern | Alexander technique; Feldenkrais; Somatic Experiencing | Forthcoming | A map of held patterns (forthcoming) |
+| **Conceptual** | Take the belief's premises seriously until they lead to a contradiction, then state the fuller concept that resolves it | Immanent critique; rectification of names | [Untying concepts](/untying-concepts) | [Catalog of concept knots](/catalog-of-concept-knots) |
+| **Associative** | Separate the senses of a word; coin new terms for senses that lack one | General semantics; disambiguation | [Untying words](/untying-words) | [Catalog of word knots](/catalog-of-word-knots) |
+| **Schematic** | Recall the memory behind the belief and, while the memory is vivid, have an experience that contradicts the belief | Coherence therapy; IFS | [Untying core beliefs](/untying-core-beliefs) | A map of your own core beliefs and parts |
+| **Sensorimotor** | Notice the held pattern, pause the habit, and let your body complete or release the pattern | Alexander technique; Feldenkrais; Somatic Experiencing | Training in one of these traditions | A body map of your own held patterns |
 
-## The one move
+## One technique
 
-Every row is one operation in a different material:
+The untyings in the table apply one technique at four depths:
 
-1. **Notice** the frozen pattern while it's active.
-2. **Pause** the automatic response.
-3. **Meet it** with a live contradiction.
-4. **Let it update,** and check whether the charge drops.
-
-## Scope
-
-The conceptual and associative depths are written. The schematic depth has its method, and its catalog is personal, so each reader builds their own. The sensorimotor depth is in development.
+1. **Notice** the knot while it's active.
+2. **Pause** your automatic response.
+3. **Meet** the knot with a live contradiction: an experience or an argument that shows where the knot fails.
+4. **Check** whether the knot changed, by whether its emotional charge drops.
 
 ## Lineage
 
 - **Communication:** Claude Shannon (communication model); Stuart Hall (encoding and decoding).
 - **Appraisal and depth:** Klaus Scherer (component process model); Daniel Kahneman (fast and slow thinking).
+- **Memory:** Endel Tulving (semantic memory); Aaron Beck and Jeffrey Young (schemas); Larry Squire (procedural memory).
 - **Language:** Alfred Korzybski (general semantics); Gottlob Frege (sense and reference); Confucius (rectification of names); Owen Barfield (semantic drift); Miranda Fricker (hermeneutical injustice).
 - **Concepts:** Hegel (universal, particular, individual; Understanding and Reason; objective spirit).
 - **Social construction:** Peter Berger and Thomas Luckmann (externalization, objectivation, internalization).

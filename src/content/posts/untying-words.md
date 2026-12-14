@@ -2,7 +2,8 @@
 title: "Untying words"
 description: "A ladder of seven upgrades to the hidden theory of what words are, from learning words by association to seeing a definition as a frozen moment of something living, plus the knots that run through everyday speech."
 date: 2026-12-14T02:07:00-05:00
-version: "0.1.0"
+updated: 2026-12-14T08:45:00-05:00
+version: "0.1.1"
 tags: ["language", "semantics", "philosophy", "communication", "ontology"]
 ---
 
@@ -12,7 +13,7 @@ Every word you use comes with a hidden theory of what words are. Most of us neve
 
 This post is a ladder of seven upgrades to that theory. Each step flips an inherited default, a small knot, into a view that works better. Each one also keeps what the old view got right.
 
-Start at the top and read until something surprises you. That's your step. Try its practice for a week or two, then come back. The steps above it will read differently once the one below has settled in. A step counts as unlocked when it changes what you do in conversation, not just when you agree with it. Every practice follows the same move: notice a word working on you, pause before you react, meet it with another sense, and check whether the charge drops.
+Start at the top and read until something surprises you. That's your step. Try its practice for a week or two, then come back. The steps above it will read differently once the one below has settled in. A step counts as unlocked when it changes what you do in conversation, not just when you agree with it. Every practice follows the same technique: notice a word working on you, pause before you react, meet it with another sense, and check whether the charge drops.
 
 ## The ladder at a glance
 

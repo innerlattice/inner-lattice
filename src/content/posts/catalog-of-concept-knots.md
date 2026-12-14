@@ -2,7 +2,8 @@
 title: "Catalog of concept knots"
 description: "Common cultural knots about being, motion, will, and suffering, each with its untying, its lineage, and a practice, plus Hegel's key concepts compressed into the language of computation and self-reference."
 date: 2026-12-14T02:08:00-05:00
-version: "0.1.0"
+updated: 2026-12-14T08:45:00-05:00
+version: "0.1.1"
 tags: ["ontology", "philosophy", "hegel", "consciousness", "inner-work"]
 ---
 
@@ -10,7 +11,7 @@ A **knot** is an inherited default that blocks understanding. Some knots are cul
 
 An **inversion** is one kind of knot: a word or idea whose meaning drifted, through popularization or criticism, until it points almost the opposite way. "Individual" once meant undivided. "Absolute" once meant untied. Every inversion is a knot, but not every knot is an inversion.
 
-**Untying** is the everyday word for the move that restores the lost nuance. **Rectification** is the technical word for what it actually does: from Latin *rectus*, straight, it means making straight what was bent, as in Confucius's rectification of names (*zhengming*). An untying is never a plain reversal, which would just be a new knot. It keeps what the knot got right. The full method, with the entry template and how to build a catalog, lives in [Untying concepts](/untying-concepts).
+**Untying** is the everyday word for restoring the lost nuance. **Rectification** is the technical word for what it actually does: from Latin *rectus*, straight, it means making straight what was bent, as in Confucius's rectification of names (*zhengming*). An untying is never a plain reversal, which would just be a new knot. It keeps what the knot got right. The full method, with the entry template and how to build a catalog, lives in [Untying concepts](/untying-concepts).
 
 Each entry names the **knot**, the **untying**, its **lineage** (who saw it before), and a **practice** that anchors it in lived experience, not just understanding. The aim is a minimal set of moves, like Reidemeister's three moves in knot theory, that untie most tangles. Order matters: some knots only loosen once others have.
 
