@@ -1,6 +1,6 @@
 // Brings the page's growth gems to life: each versioned gem gets its 3D plant, and
 // hovering or focusing one shows its stage, version, and what the stage means.
-import { getGrowth, stageColors, stageLabels } from '../lib/growth';
+import { getGrowth, stageColors } from '../lib/growth';
 import { addFigure, configure, redraw, supported } from '../lib/growth-figures.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,8 +53,7 @@ function tooltip() {
     const stage = Object.assign(document.createElement('span'), { className: 'gem-tip-stage', textContent: growth.stage });
     stage.style.setProperty('--stage', stageColors[growth.stage].mid);
     const version = Object.assign(document.createElement('span'), { className: 'gem-tip-version', textContent: `v${growth.version}` });
-    const reads = Object.assign(document.createElement('span'), { className: 'gem-tip-reads', textContent: stageLabels[growth.stage].reads });
-    tip.append(stage, ' ', version, document.createElement('br'), reads);
+    tip.append(version, ' ', stage);
     const box = gem.getBoundingClientRect();
     const { width, height } = tip.getBoundingClientRect();
     const below = box.top - height - MARGIN * 2 < 0;

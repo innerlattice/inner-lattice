@@ -1512,12 +1512,6 @@ time {
   color: var(--color-text-muted);
 }
 
-/* One shade darker than the version beside it; in the dark theme a half step,
-   so the small text keeps its contrast against the tooltip. */
-.gem-tip-reads {
-  color: light-dark(var(--neutral-600), color-mix(in oklch, var(--night-500), var(--night-400)));
-}
-
 .series-description {
   max-width: var(--measure);
   margin-top: var(--spacing-sm);

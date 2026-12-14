@@ -33,7 +33,7 @@ A post's version says how established it is, and readers see it as a growth stag
 | `0.x.y` | sapling | taking shape |
 | `x.y.z` | evergreen | established, kept up to date |
 
-Raise the patch for small revisions, the minor as the piece takes shape, and the major once it is established. Within a stage the plant grows with the number that set it, so a `0.0.12` sprout is taller than a `0.0.1`. Hovering or focusing the plant shows its stage, version, and meaning. Posts without a version show no plant, and planned parts of a series show a seed, with no tooltip.
+Raise the patch for small revisions, the minor as the piece takes shape, and the major once it is established. Within a stage the plant grows with the number that set it, so a `0.0.12` sprout is taller than a `0.0.1`. Hovering or focusing the plant shows its version and stage. Posts without a version show no plant, and planned parts of a series show a seed, with no tooltip.
 
 The plants are drawn with WebGL2 (`src/lib/growth-figures.js`); where that is unavailable, a flat shape in the stage's colour stands in. The stage rules and colours are in `src/lib/growth.ts`, and the mark itself is `src/components/GrowthGem.astro`.
 

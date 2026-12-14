@@ -365,7 +365,7 @@ function tooltip() {
     if (!gem) return;
     const g = getGrowth(versionFor(gem));
     if (!g) return;
-    tip.innerHTML = `<span class="gem-tip-stage" style="--stage:${palettes[state.palette][g.stage].mid}">${g.stage}</span> <span class="gem-tip-version">v${g.version}</span><br><span class="gem-tip-reads">${stageLabels[g.stage].reads}</span>`;
+    tip.innerHTML = `<span class="gem-tip-version">v${g.version}</span> <span class="gem-tip-stage" style="--stage:${palettes[state.palette][g.stage].mid}">${g.stage}</span>`;
     const box = gem.getBoundingClientRect();
     const { width, height } = tip.getBoundingClientRect();
     const below = box.top - height - MARGIN * 2 < 0;
