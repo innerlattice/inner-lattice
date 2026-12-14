@@ -1,0 +1,673 @@
+---
+// Design prototypes, served by `npm run dev` only. The production build makes no pages here.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../lib/dates';
+import { getAllSeries } from '../../lib/series';
+import { getTagSlug } from '../../lib/tags';
+
+export function getStaticPaths() {
+  return import.meta.env.PROD ? [] : [{ params: { demo: 'growth-gems' } }];
+}
+
+// Few posts carry a version yet, so each unversioned post can borrow a sample one
+// to show all three stages in place. The real versions are always kept.
+const samples = ['0.0.3', '0.0.12', '0.2.1', '0.5.0', '0.11.4', '1.2.0', '2.0.3', '3.1.0', '0.0.1', '0.3.0'];
+const sampleFor = (slug: string) => samples[[...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % samples.length];
+
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const series = (await getAllSeries()).find((s) => s.id === 'untying-knots') ?? (await getAllSeries())[0];
+const feature = posts.find((p) => p.id === 'my-desired-future') ?? posts[0];
+const sapling = posts.find((p) => p.id === 'abductive-search-architecture-v0-10') ?? posts[1];
+const ladder = ['0.0.1', '0.0.4', '0.0.12', '0.1.0', '0.4.2', '0.12.0', '1.0.0', '2.1.0', '5.0.0'];
+const stages = [
+  { version: '0.0.12', name: 'sprout', rule: '0.0.x, a patch', reads: 'early notes, still changing' },
+  { version: '0.4.2', name: 'sapling', rule: '0.x.y, a minor', reads: 'taking shape' },
+  { version: '1.16.1', name: 'evergreen', rule: 'x.y.z, a major', reads: 'established, kept up to date' },
+];
+---
+
+<Base title="growth gems lab" description="Prototypes of the marks that show how established an article is.">
+  <div class="growth-lab" data-concept="certainty" data-placement="hung" data-stageword="off" data-motion="on">
+    <header class="tag-header">
+      <p class="tag-label">lab · prototype</p>
+      <h1>growth gems</h1>
+      <p class="series-description">
+        A mark for how established an article is, read from its version. Form follows certainty, as in the
+        Lilapunk design language: a sprout is wavy and organic, a sapling is a softened polytope, and an
+        evergreen is a crisp, faceted one. Luminance and shape carry the stage, so hue stays free.
+      </p>
+    </header>
+
+    <form class="lab-controls" onsubmit="return false">
+      <fieldset>
+        <legend>concept</legend>
+        <label><input type="radio" name="concept" value="certainty" data-control="concept" /> certainty</label>
+        <label><input type="radio" name="concept" value="botanical" data-control="concept" /> botanical</label>
+        <label><input type="radio" name="concept" value="crystal" data-control="concept" /> crystal</label>
+        <label><input type="radio" name="concept" value="shader" data-control="concept" /> shader</label>
+      </fieldset>
+      <fieldset>
+        <legend>palette</legend>
+        <label><input type="radio" name="palette" value="grove" data-control="palette" /> grove</label>
+        <label><input type="radio" name="palette" value="pearl" data-control="palette" /> pearl</label>
+        <label><input type="radio" name="palette" value="rosepine" data-control="palette" /> rosé pine</label>
+      </fieldset>
+      <fieldset>
+        <legend>in lists</legend>
+        <label><input type="radio" name="placement" value="hung" data-control="placement" checked /> hung in the margin</label>
+        <label><input type="radio" name="placement" value="inline" data-control="placement" /> before the title</label>
+        <label><input type="radio" name="placement" value="meta" data-control="placement" /> with the date</label>
+      </fieldset>
+      <fieldset>
+        <legend>options</legend>
+        <label><input type="checkbox" data-control="motion" /> motion</label>
+        <label><input type="checkbox" data-control="samples" /> sample versions for unversioned posts</label>
+        <label><input type="checkbox" data-control="stageword" /> stage name on the article</label>
+      </fieldset>
+    </form>
+
+    <section class="lab-section">
+      <h2 class="lab-h">the three stages</h2>
+      <div class="stage-row">
+        {stages.map((s) => (
+          <figure class="stage-card">
+            <span class="gem gem--hero" data-version={s.version}></span>
+            <figcaption>
+              <strong>{s.name}</strong>
+              <span>{s.rule}</span>
+              <span class="muted">{s.reads}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="lab-section">
+      <h2 class="lab-h">certainty within a stage</h2>
+      <p class="lab-note">The count that sets the stage (patch, minor or major) firms the form further: a sprout's outline calms, a sapling's corners sharpen, and an evergreen gains facets and sparkles.</p>
+      <div class="ladder">
+        {ladder.map((v) => (
+          <span class="ladder-step"><span class="gem gem--md" data-version={v}></span><code>{v}</code></span>
+        ))}
+      </div>
+      <div class="try">
+        <label for="try-version">try a version</label>
+        <input id="try-version" value="0.0.12" autocomplete="off" spellcheck="false" />
+        <span class="gem gem--md" id="try-gem" data-version="0.0.12"></span>
+        <span id="try-out" class="lab-note"></span>
+      </div>
+    </section>
+
+    <section class="lab-section">
+      <h2 class="lab-h">publish a revision</h2>
+      <p class="lab-note">The dopamine moment: a patch rises, and crossing into a new stage blooms.</p>
+      <div class="grow">
+        <div class="grow-stage"><span class="gem gem--hero" data-version="0.0.1"></span><span class="grow-ring"></span></div>
+        <p class="grow-label"></p>
+        <div class="grow-buttons">
+          <button type="button" data-bump="patch">patch</button>
+          <button type="button" data-bump="minor">minor</button>
+          <button type="button" data-bump="major">major</button>
+          <button type="button" data-bump="reset" class="quiet">reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section">
+      <h2 class="lab-h">every concept, side by side</h2>
+      <table class="compare">
+        <thead><tr><th></th>{stages.map((s) => <th>{s.name}</th>)}<th>at text size</th></tr></thead>
+        <tbody>
+          {['certainty', 'botanical', 'crystal', 'shader'].map((concept) => (
+            <tr data-fixed-concept={concept}>
+              <th>{concept}</th>
+              {stages.map((s) => <td><span class="gem gem--lg" data-version={s.version}></span></td>)}
+              <td class="small-run">{stages.map((s) => <span class="gem" data-version={s.version}></span>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="lab-section mock">
+      <h2 class="lab-h">homepage</h2>
+      <ul class="post-list">
+        {posts.slice(0, 9).map((post) => (
+          <li class="post-item">
+            <a href={`/${post.id}`} class="post-title">
+              <span class="gem gem--hung" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
+              <span class="gem gem--inline" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
+              {post.data.title}
+            </a>{' '}
+            <span class="post-meta">
+              <span class="meta-gem">
+                <span class="gem" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
+                <span class="version" data-version-text></span>
+              </span>
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{' '}
+              <span class="tags">
+                {post.data.tags.map((tag) => (
+                  <><a class="tag" href={`/tags/${getTagSlug(tag)}`}>{tag}</a>{' '}</>
+                ))}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="lab-section mock">
+      <h2 class="lab-h">series page: {series.title}</h2>
+      <ol class="post-list series-list">
+        {series.parts.map((part) =>
+          part.post ? (
+            <li class="post-item">
+              <a href={`/${part.post.id}`} class="post-title">
+                <span class="gem gem--hung" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
+                <span class="gem gem--inline" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
+                {part.title}
+              </a>{' '}
+              <span class="post-meta">
+                <span class="meta-gem">
+                  <span class="gem" data-version={part.post.data.version} data-sample={sampleFor(part.post.id)}></span>
+                  <span class="version" data-version-text></span>
+                </span>
+                <time datetime={part.post.data.date.toISOString()}>{formatDate(part.post.data.date)}</time>
+              </span>
+            </li>
+          ) : (
+            <li class="post-item is-planned">
+              <span class="post-title"><span class="gem gem--hung"></span><span class="gem gem--inline"></span>{part.title}</span> <span class="post-meta">forthcoming</span>
+            </li>
+          ),
+        )}
+      </ol>
+    </section>
+
+    <section class="lab-section mock">
+      <h2 class="lab-h">article header</h2>
+      {[feature, sapling].map((post) => (
+        <header class="post-header mock-article">
+          <h1>{post.data.title}</h1>
+          <div class="post-meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{' '}
+            <span class="article-gem">
+              <span class="gem gem--article" data-version={post.data.version} data-sample={sampleFor(post.id)}></span>
+              <span class="stage-word" data-stage-text></span>
+              <span class="version" data-version-text></span>
+            </span>
+            <span class="tags">
+              {post.data.tags.map((tag) => (
+                <><a class="tag" href={`/tags/${getTagSlug(tag)}`}>{tag}</a>{' '}</>
+              ))}
+            </span>
+          </div>
+        </header>
+      ))}
+    </section>
+
+    <section class="lab-section mock">
+      <h2 class="lab-h">series nav, at the end of an article</h2>
+      <nav class="series-nav">
+        <p class="series-nav-label">the <a href={`/series/${series.id}`}>{series.name}</a> series</p>
+        <ol class="series-parts">
+          {series.parts.map((entry, i) => (
+            <li class:list={['series-part', { 'is-planned': !entry.post }]}>
+              {entry.post ? (
+                <>
+                  <span class="gem" data-version={entry.post.data.version} data-sample={sampleFor(entry.post.id)}></span>
+                  <a href={`/${entry.post.id}`} aria-current={i === 1 ? 'page' : undefined}>{entry.title}</a>
+                </>
+              ) : (
+                <><span class="gem" aria-label="forthcoming"></span><span>{entry.title} <span class="series-forthcoming">forthcoming</span></span></>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { init } from '../../lab/growth-gems/gems.js';
+  init();
+</script>
+
+<style is:global>
+  .growth-lab {
+    --gem-size: 1em;
+  }
+
+  .lab-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xxl);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    font-size: var(--text-small);
+  }
+
+  .lab-controls fieldset {
+    border: 0;
+    display: grid;
+    align-content: start;
+    gap: var(--spacing-xxs);
+  }
+
+  .lab-controls legend {
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-label);
+  }
+
+  .lab-controls label {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .lab-section {
+    margin-bottom: var(--spacing-xxxl);
+  }
+
+  .lab-h {
+    margin-bottom: var(--spacing-md);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-transform: lowercase;
+  }
+
+  .lab-note {
+    max-width: var(--measure);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+  }
+
+  /* ---------- the gem ---------- */
+
+  .gem {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--gem-size);
+    height: var(--gem-size);
+    vertical-align: -0.14em;
+    transition: transform var(--duration-fast) var(--ease-out), filter var(--duration-fast) var(--ease-out);
+  }
+
+  .gem svg,
+  .gem canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0.06em 0.08em light-dark(rgb(30 40 50 / 0.22), rgb(0 0 0 / 0.5)));
+  }
+
+  .gem.is-seed {
+    color: var(--color-text-muted);
+  }
+
+  .gem.is-seed svg {
+    filter: none;
+  }
+
+  .gem .spark {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .gem .glint {
+    transform: rotate(20deg) translateX(0);
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  /* Catching the light: hover the gem, or the card it sits on. */
+  .gem:hover,
+  .post-item:hover .gem,
+  .series-part:hover .gem {
+    transform: scale(1.18) rotate(-6deg);
+    filter: brightness(1.08) saturate(1.1);
+  }
+
+  .gem:hover .glint,
+  .post-item:hover .glint,
+  .series-part:hover .glint {
+    transform: rotate(20deg) translateX(34px);
+  }
+
+  .gem--md { --gem-size: 2rem; }
+  .gem--lg { --gem-size: 3.5rem; }
+  .gem--hero { --gem-size: 6rem; }
+
+  .gem--hero:hover,
+  .gem--lg:hover {
+    transform: scale(1.06) rotate(-3deg);
+  }
+
+  /* ---------- tooltip ---------- */
+
+  .gem-tip {
+    position: absolute;
+    z-index: 50;
+    transform: translate(-50%, calc(-100% + 4px));
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-raised);
+    color: var(--color-text);
+    font-size: var(--text-small);
+    line-height: var(--leading-snug);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .gem-tip.is-open {
+    opacity: 1;
+    transform: translate(-50%, -100%);
+  }
+
+  .gem-tip-stage {
+    font-weight: 600;
+    filter: brightness(0.85);
+  }
+
+  .gem-tip-reads {
+    color: var(--color-text-muted);
+  }
+
+  /* ---------- stages and ladder ---------- */
+
+  .stage-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .stage-card {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    text-align: center;
+  }
+
+  .stage-card figcaption {
+    display: grid;
+    gap: var(--spacing-xxs);
+    font-size: var(--text-small);
+  }
+
+  .stage-card strong {
+    font-size: var(--text-ui);
+    font-weight: 600;
+  }
+
+  .ladder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .ladder-step {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--text-label);
+    color: var(--color-text-muted);
+  }
+
+  .try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-md);
+    font-size: var(--text-small);
+  }
+
+  .try input {
+    width: 7rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-inset);
+    color: var(--color-text);
+    font: inherit;
+    font-family: var(--font-mono);
+  }
+
+  .try .lab-note {
+    margin: 0;
+  }
+
+  /* ---------- growing ---------- */
+
+  .grow {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .grow-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .grow-ring {
+    position: absolute;
+    inset: 1rem;
+    border-radius: 50%;
+    border: 2px solid var(--ring, currentColor);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .grow-stage.is-growing .gem {
+    animation: gem-rise 0.28s var(--ease-out);
+  }
+
+  .grow-stage.is-promoted .gem {
+    animation: gem-bloom 0.42s var(--ease-out);
+  }
+
+  .grow-stage.is-promoted .grow-ring,
+  .grow-stage.is-growing .grow-ring {
+    animation: gem-ring 0.5s var(--ease-out);
+  }
+
+  @keyframes gem-rise {
+    from { transform: translateY(6px) scale(0.86); filter: brightness(1.4); }
+    to { transform: none; filter: none; }
+  }
+
+  @keyframes gem-bloom {
+    0% { transform: scale(0.6); filter: brightness(1.8) saturate(1.4); }
+    60% { transform: scale(1.04); }
+    100% { transform: none; filter: none; }
+  }
+
+  @keyframes gem-ring {
+    from { opacity: 0.7; transform: scale(0.7); }
+    to { opacity: 0; transform: scale(1.5); }
+  }
+
+  .burst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: gem-burst 0.6s var(--ease-out) forwards;
+  }
+
+  @keyframes gem-burst {
+    from { transform: rotate(var(--a)) translateX(10px) scale(1); opacity: 1; }
+    to { transform: rotate(var(--a)) translateX(var(--d)) scale(0.2); opacity: 0; }
+  }
+
+  .grow-label {
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .grow-label strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .grow-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .grow-buttons button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-raised);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  .grow-buttons button:active {
+    transform: translateY(1px);
+  }
+
+  .grow-buttons .quiet {
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-text-muted);
+  }
+
+  /* ---------- comparison ---------- */
+
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+  }
+
+  .compare th,
+  .compare td {
+    padding: var(--spacing-sm);
+    text-align: center;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .compare tbody th {
+    text-align: left;
+  }
+
+  .small-run {
+    font-size: var(--text-list-title);
+  }
+
+  .small-run .gem {
+    margin-inline: 0.15em;
+  }
+
+  /* ---------- placements ---------- */
+
+  .gem--hung,
+  .gem--inline,
+  .meta-gem {
+    display: none;
+  }
+
+  [data-placement='hung'] .gem--hung {
+    display: inline-block;
+    position: absolute;
+    left: calc(-1 * var(--spacing-xs) - 0.5em);
+    top: calc(var(--spacing-md) + 0.2em);
+  }
+
+  [data-placement='inline'] .gem--inline {
+    display: inline-block;
+    margin-right: 0.4em;
+  }
+
+  [data-placement='meta'] .meta-gem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .meta-gem .gem,
+  .article-gem .gem {
+    --gem-size: 1.1em;
+  }
+
+  .article-gem {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .stage-word {
+    display: none;
+  }
+
+  [data-stageword='on'] .stage-word {
+    display: inline;
+  }
+
+  .mock-article {
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .mock .series-part {
+    align-items: center;
+  }
+
+  .mock .series-part .gem {
+    --gem-size: 0.95em;
+  }
+
+  .mock .series-part:has(a[aria-current])::before {
+    margin-right: calc(var(--spacing-sm) + 0.2em);
+  }
+
+  @media (max-width: 640px) {
+    .stage-row {
+      grid-template-columns: 1fr;
+    }
+
+    [data-placement='hung'] .gem--hung {
+      position: static;
+      margin-right: 0.4em;
+    }
+  }
+</style>
