@@ -21,9 +21,9 @@ const sortedPosts = posts.sort((a, b) => {
       <ul class="post-list">
         {sortedPosts.map((post) => (
           <li class="post-item">
+            <GrowthGem version={post.data.version} />
             <a href={`/${post.id}`} class="post-title">{post.data.title}</a>{" "}
             <span class="post-meta">
-              <GrowthGem version={post.data.version} />
               <time datetime={post.data.date.toISOString()}>
                 {formatDate(post.data.date)}
               </time>{" "}

@@ -48,16 +48,13 @@ function tooltip() {
 
   const open = (gem) => {
     const growth = getGrowth(gem.dataset.version);
+    if (!growth) return;
     tip.replaceChildren();
-    if (growth) {
-      const stage = Object.assign(document.createElement('span'), { className: 'gem-tip-stage', textContent: growth.stage });
-      stage.style.setProperty('--stage', stageColors[growth.stage].mid);
-      const version = Object.assign(document.createElement('span'), { className: 'gem-tip-version', textContent: `v${growth.version}` });
-      const reads = Object.assign(document.createElement('span'), { className: 'gem-tip-reads', textContent: stageLabels[growth.stage].reads });
-      tip.append(stage, ' ', version, document.createElement('br'), reads);
-    } else {
-      tip.textContent = 'forthcoming';
-    }
+    const stage = Object.assign(document.createElement('span'), { className: 'gem-tip-stage', textContent: growth.stage });
+    stage.style.setProperty('--stage', stageColors[growth.stage].mid);
+    const version = Object.assign(document.createElement('span'), { className: 'gem-tip-version', textContent: `v${growth.version}` });
+    const reads = Object.assign(document.createElement('span'), { className: 'gem-tip-reads', textContent: stageLabels[growth.stage].reads });
+    tip.append(stage, ' ', version, document.createElement('br'), reads);
     const box = gem.getBoundingClientRect();
     const { width, height } = tip.getBoundingClientRect();
     const below = box.top - height - MARGIN * 2 < 0;
@@ -68,7 +65,8 @@ function tooltip() {
     tip.classList.add('is-open');
   };
   const close = () => tip.classList.remove('is-open');
-  const gemOf = (e) => e.target.closest?.('.gem:not(.is-blank)');
+  // Only versioned gems explain themselves; a seed's row already says "forthcoming".
+  const gemOf = (e) => e.target.closest?.('.gem[data-version]');
 
   document.addEventListener('pointerover', (e) => gemOf(e) && open(gemOf(e)));
   document.addEventListener('pointerout', (e) => gemOf(e) && close());

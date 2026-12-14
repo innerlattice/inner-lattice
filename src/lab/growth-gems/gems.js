@@ -364,9 +364,8 @@ function tooltip() {
     const gem = e.target.closest?.('.gem');
     if (!gem) return;
     const g = getGrowth(versionFor(gem));
-    tip.innerHTML = g
-      ? `<span class="gem-tip-stage" style="--stage:${palettes[state.palette][g.stage].mid}">${g.stage}</span> <span class="gem-tip-version">v${g.version}</span><br><span class="gem-tip-reads">${stageLabels[g.stage].reads}</span>`
-      : gem.closest('.is-planned') ? 'forthcoming' : 'no version yet';
+    if (!g) return;
+    tip.innerHTML = `<span class="gem-tip-stage" style="--stage:${palettes[state.palette][g.stage].mid}">${g.stage}</span> <span class="gem-tip-version">v${g.version}</span><br><span class="gem-tip-reads">${stageLabels[g.stage].reads}</span>`;
     const box = gem.getBoundingClientRect();
     const { width, height } = tip.getBoundingClientRect();
     const below = box.top - height - MARGIN * 2 < 0;
