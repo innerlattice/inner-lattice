@@ -1420,11 +1420,6 @@ time {
   margin-left: 0.1em;
 }
 
-/* Leading an article's date, the gem sits a little closer to it than the tags do. */
-.post-meta > .gem:first-child {
-  margin-right: calc(var(--spacing-sm) - var(--spacing-md));
-}
-
 /* The gems rest in grey, so the page's only colour does not pull the eye. In a list
    each takes its colour back while its row is hovered; on an article, while the gem
    itself is hovered or focused. */
