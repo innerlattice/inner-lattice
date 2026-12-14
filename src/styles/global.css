@@ -1420,6 +1420,13 @@ time {
   margin-left: 0.1em;
 }
 
+/* Leading an article's date. The plant's canvas leaves about a sixth of its width
+   empty at the right, so pulling the gem in by that makes the space the eye sees
+   between plant and date match the line's other gaps. */
+.post-meta > .gem:first-child {
+  margin-right: calc(-0.17 * var(--gem-size));
+}
+
 /* The gems rest in grey, so the page's only colour does not pull the eye. In a list
    each takes its colour back while its row is hovered; on an article, while the gem
    itself is hovered or focused. */
