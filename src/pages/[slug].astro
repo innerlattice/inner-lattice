@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import GrowthGem from '../components/GrowthGem.astro';
 import SeriesNav from '../components/SeriesNav.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import Base from '../layouts/Base.astro';
@@ -42,7 +43,7 @@ const showContents = wordCount >= 2000 && headings.filter((heading) => heading.d
         <time datetime={post.data.date.toISOString()}>
           {formatDate(post.data.date)}
         </time>{" "}
-        {post.data.version && <><span class="version">v{post.data.version}</span>{" "}</>}
+        <GrowthGem version={post.data.version} focusable />{" "}
         <span class="tags">
           {post.data.tags.map((tag) => (
             <><a class="tag" href={`/tags/${getTagSlug(tag)}`}>{tag}</a>{" "}</>

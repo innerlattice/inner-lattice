@@ -710,8 +710,7 @@ a[href^="http"]:not([href^="https://innerlattice.com"]):hover {
   color: var(--color-text-muted);
 }
 
-time,
-.version {
+time {
   font-variant-numeric: tabular-nums;
 }
 
@@ -1323,6 +1322,150 @@ time,
 .series-forthcoming {
   margin-left: var(--spacing-xs);
   font-size: var(--text-label);
+}
+
+/* ---------- growth gems ---------- */
+
+/* A small 3D plant for how established an article is: a sprout, a sapling, or an
+   evergreen. It sits above the card's stretched link, as the tags do, so it can
+   show its own tooltip. */
+.gem {
+  --gem-size: 1.25em;
+  position: relative;
+  z-index: var(--z-above-link);
+  display: inline-block;
+  flex: none;
+  width: var(--gem-size);
+  height: var(--gem-size);
+  vertical-align: -0.14em;
+  transition: transform var(--duration-fast) var(--ease-out), filter var(--duration-fast) var(--ease-out);
+}
+
+.gem svg,
+.gem canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0.06em 0.08em light-dark(rgb(30 40 50 / 0.22), rgb(0 0 0 / 0.5)));
+}
+
+.gem:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-md);
+}
+
+/* A part of a series not yet written, muted already by its planned row. */
+.gem.is-seed {
+  color: var(--color-text-muted);
+}
+
+.gem.is-seed svg {
+  filter: none;
+}
+
+/* Where the plant cannot be drawn, a plain shape of the stage's colour stands in:
+   a round seed, a leaf, a fir. */
+.gem[data-version]::before {
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: var(--gem-color);
+}
+
+.gem.is-sapling::before {
+  border-radius: 0 70%;
+  transform: rotate(-45deg);
+}
+
+.gem.is-evergreen::before {
+  inset: 12% 18%;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.gem.is-flat::before {
+  content: "";
+}
+
+@media (scripting: none) {
+  .gem[data-version]::before {
+    content: "";
+  }
+}
+
+/* Catching the light: hover the gem, or the row it sits in. */
+@media (prefers-reduced-motion: no-preference) {
+  .gem:not(.is-blank):hover,
+  .post-item:hover .gem,
+  .series-part:hover .gem {
+    transform: scale(1.18) rotate(-6deg);
+    filter: brightness(1.08) saturate(1.1);
+  }
+}
+
+/* Leading a list item's date, the gem sits a little closer to it than the tags do. */
+.post-meta > .gem:first-child {
+  margin-right: calc(var(--spacing-sm) - var(--spacing-md));
+}
+
+.series-part:has(.gem) {
+  align-items: center;
+}
+
+.series-part .gem {
+  --gem-size: 0.95em;
+}
+
+.series-part:has(.gem):has(a[aria-current])::before {
+  margin-right: calc(var(--spacing-sm) + 0.2em);
+}
+
+.gem-tip {
+  position: fixed;
+  z-index: 50;
+  transform: translate(-50%, calc(-100% + 4px));
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-raised);
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: var(--leading-snug);
+  text-align: center;
+  text-transform: none;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.gem-tip.is-open {
+  opacity: 1;
+  transform: translate(-50%, -100%);
+}
+
+.gem-tip.is-below {
+  transform: translate(-50%, -4px);
+}
+
+.gem-tip.is-below.is-open {
+  transform: translate(-50%, 0);
+}
+
+.gem-tip-stage {
+  font-weight: 600;
+  color: color-mix(in oklch, var(--stage) 70%, var(--color-text));
+}
+
+.gem-tip-version {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.gem-tip-reads {
+  color: var(--color-text-muted);
 }
 
 .series-description {

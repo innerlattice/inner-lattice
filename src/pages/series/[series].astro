@@ -1,4 +1,5 @@
 ---
+import GrowthGem from '../../components/GrowthGem.astro';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../lib/dates';
 import { getAllSeries, type Series } from '../../lib/series';
@@ -31,6 +32,7 @@ const description = `${series.description} ${published} of ${series.parts.length
               {part.title}
             </a>{" "}
             <span class="post-meta">
+              <GrowthGem version={part.post.data.version} />
               <time datetime={part.post.data.date.toISOString()}>{formatDate(part.post.data.date)}</time>
             </span>
           </li>
@@ -39,7 +41,7 @@ const description = `${series.description} ${published} of ${series.parts.length
             <span class="post-title">
               {part.title}
             </span>{" "}
-            <span class="post-meta">forthcoming</span>
+            <span class="post-meta"><GrowthGem planned /> forthcoming</span>
           </li>
         )
       ))}

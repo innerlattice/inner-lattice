@@ -1,0 +1,44 @@
+---
+// A growth gem: a small living mark for how established an article is, read from its
+// version. A sprout, a sapling, or an evergreen, drawn in 3D once the page's script runs,
+// and as a plain shape of the stage's colour where it cannot be.
+//
+// An unversioned article shows no gem. A part of a series that is not yet written
+// shows a seed, and `reserve` keeps a gem's width in a list where others have one.
+import { describeGrowth, getGrowth, stageColors } from '../lib/growth';
+
+interface Props {
+  version?: string;
+  planned?: boolean;
+  reserve?: boolean;
+  /** Reachable by keyboard, so its tooltip can be read without a pointer. */
+  focusable?: boolean;
+}
+
+const { version, planned = false, reserve = false, focusable = false } = Astro.props;
+const growth = getGrowth(version);
+---
+
+{growth ? (
+  <span
+    class={`gem is-${growth.stage}`}
+    role="img"
+    aria-label={describeGrowth(growth)}
+    data-version={growth.version}
+    tabindex={focusable ? 0 : undefined}
+    style={`--gem-color: ${stageColors[growth.stage].mid}`}
+  ></span>
+) : planned ? (
+  <span class="gem is-seed" role="img" aria-label="forthcoming">
+    <svg viewBox="-12 -12 24 24" aria-hidden="true">
+      <circle r="5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 2.2" />
+    </svg>
+  </span>
+) : reserve ? (
+  <span class="gem is-blank" aria-hidden="true"></span>
+) : null}
+
+<script>
+  import { initGrowthGems } from '../scripts/growth-gems.js';
+  initGrowthGems();
+</script>

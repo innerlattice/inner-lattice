@@ -276,36 +276,7 @@ const stages = [
     color: var(--color-text-muted);
   }
 
-  /* ---------- the gem ---------- */
-
-  /* Above the card's stretched link, as the tags are, so the gem can show its own tooltip. */
-  .gem {
-    position: relative;
-    z-index: var(--z-above-link);
-    display: inline-block;
-    flex: none;
-    width: var(--gem-size);
-    height: var(--gem-size);
-    vertical-align: -0.14em;
-    transition: transform var(--duration-fast) var(--ease-out), filter var(--duration-fast) var(--ease-out);
-  }
-
-  .gem svg,
-  .gem canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 0.06em 0.08em light-dark(rgb(30 40 50 / 0.22), rgb(0 0 0 / 0.5)));
-  }
-
-  .gem.is-seed {
-    color: var(--color-text-muted);
-  }
-
-  .gem.is-seed svg {
-    filter: none;
-  }
+  /* ---------- the gem: the site's own styles, plus what only the lab's flat concepts need ---------- */
 
   .gem .spark {
     opacity: 0;
@@ -318,74 +289,19 @@ const stages = [
     transition: transform 0.45s var(--ease-out);
   }
 
-  /* Catching the light: hover the gem, or the card it sits on. */
-  .gem:hover,
-  .post-item:hover .gem,
-  .series-part:hover .gem {
-    transform: scale(1.18) rotate(-6deg);
-    filter: brightness(1.08) saturate(1.1);
-  }
-
   .gem:hover .glint,
   .post-item:hover .glint,
   .series-part:hover .glint {
     transform: rotate(20deg) translateX(34px);
   }
 
-  .gem--md { --gem-size: 2rem; }
-  .gem--lg { --gem-size: 3.5rem; }
-  .gem--hero { --gem-size: 6rem; }
+  .gem.gem--md { --gem-size: 2rem; }
+  .gem.gem--lg { --gem-size: 3.5rem; }
+  .gem.gem--hero { --gem-size: 6rem; }
 
-  .gem--hero:hover,
-  .gem--lg:hover {
+  .growth-lab .gem.gem--hero:hover,
+  .growth-lab .gem.gem--lg:hover {
     transform: scale(1.06) rotate(-3deg);
-  }
-
-  /* ---------- tooltip ---------- */
-
-  .gem-tip {
-    position: fixed;
-    z-index: 50;
-    transform: translate(-50%, calc(-100% + 4px));
-    padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-raised);
-    box-shadow: var(--shadow-raised);
-    color: var(--color-text);
-    font-size: var(--text-small);
-    line-height: var(--leading-snug);
-    text-align: center;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
-  }
-
-  .gem-tip.is-open {
-    opacity: 1;
-    transform: translate(-50%, -100%);
-  }
-
-  .gem-tip.is-below {
-    transform: translate(-50%, -4px);
-  }
-
-  .gem-tip.is-below.is-open {
-    transform: translate(-50%, 0);
-  }
-
-  .gem-tip-stage {
-    font-weight: 600;
-    color: color-mix(in oklch, var(--stage) 70%, var(--color-text));
-  }
-
-  .gem-tip-version {
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-  }
-
-  .gem-tip-reads {
-    color: var(--color-text-muted);
   }
 
   /* ---------- stages and ladder ---------- */
@@ -597,29 +513,8 @@ const stages = [
 
   /* ---------- placements ---------- */
 
-  .mock .post-meta > .gem,
-  .mock-article .post-meta > .gem {
-    --gem-size: 1.25em;
-  }
-
-  .mock .post-meta > .gem:first-child {
-    margin-right: calc(var(--spacing-sm) - var(--spacing-md));
-  }
-
   .mock-article {
     margin-bottom: var(--spacing-xl);
-  }
-
-  .mock .series-part {
-    align-items: center;
-  }
-
-  .mock .series-part .gem {
-    --gem-size: 0.95em;
-  }
-
-  .mock .series-part:has(a[aria-current])::before {
-    margin-right: calc(var(--spacing-sm) + 0.2em);
   }
 
   @media (max-width: 640px) {

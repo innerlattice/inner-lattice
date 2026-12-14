@@ -28,6 +28,18 @@ export const stageLabels: Record<Stage, { name: string; reads: string }> = {
   evergreen: { name: 'evergreen', reads: 'established, kept up to date' },
 };
 
+/** The grove palette: a light, middle and deep tone for each stage, deepening as it grows. */
+export const stageColors: Record<Stage, { hi: string; mid: string; lo: string }> = {
+  sprout: { hi: '#efffc2', mid: '#a8dc4f', lo: '#4f8f22' },
+  sapling: { hi: '#c4f7e2', mid: '#36bd95', lo: '#146b57' },
+  evergreen: { hi: '#8fd9a4', mid: '#1f6e42', lo: '#0a3320' },
+};
+
+/** What a reader is told about a stage: "sapling, version 0.10: taking shape". */
+export function describeGrowth(growth: Growth): string {
+  return `${growth.stage}, version ${growth.version}: ${stageLabels[growth.stage].reads}`;
+}
+
 export function getGrowth(version: string | undefined): Growth | undefined {
   if (!version) return undefined;
   const [major = 0, minor = 0, patch = 0] = version.split('.').map(Number);

@@ -1,5 +1,6 @@
 ---
 import type { getSeriesForPost } from '../lib/series';
+import GrowthGem from './GrowthGem.astro';
 
 interface Props {
   context: NonNullable<Awaited<ReturnType<typeof getSeriesForPost>>>;
@@ -15,6 +16,7 @@ const { series, part } = Astro.props.context;
   <ol class="series-parts">
     {series.parts.map((entry) => (
       <li class:list={['series-part', { 'is-planned': !entry.post }]}>
+        <GrowthGem version={entry.post?.data.version} planned={!entry.post} reserve />
         {entry.post ? (
           <a
             href={`/${entry.post.id}`}
