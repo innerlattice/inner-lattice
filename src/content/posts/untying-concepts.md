@@ -1,30 +1,17 @@
 ---
 title: "Untying concepts"
-description: "A reusable method for finding the knots a culture hands down and untying them: the terms, four root moves that freeze most knots, an entry template, entry criteria, and how to lay a catalog out as a ladder readers can climb from wherever they start."
+description: "A reusable method for finding the knots a culture hands down and untying them: four root moves that freeze most knots, an entry template, entry criteria, and how to lay a catalog out as a ladder readers can climb from their own starting point."
 date: 2026-12-14T02:09:00-05:00
-version: "0.1.0"
+updated: 2026-12-14T08:22:00-05:00
+version: "0.2.0"
 tags: ["ontology", "philosophy", "language", "hegel", "inner-work"]
 ---
 
-A reusable method for finding the knots a culture hands down and untying them, laid out as ladders people can climb from wherever they start. It works at the conceptual level described in [Knots across depths](/knots-across-depths). Its lexical counterpart is [Untying words](/untying-words): a word's drift often marks an inverted universal, and untying the concept changes how the word is heard.
-
-## Terms
-
-**Untying** is the public word: legible, physical, easy to share. **Rectification** is the technical word for what an untying actually does. It comes from Latin *rectus*, straight or right, plus *facere*, to make, so it literally means making straight what was bent. Confucius's *zhengming*, the rectification of names, is the classic version: words made to fit reality again, so speech and action can follow.
-
-| Term | Meaning |
-| --- | --- |
-| **Knot** | A default that blocks understanding. The general category. Cultural knots are absorbed from language and society. Personal knots form when a few strong experiences, often in childhood, get fused into a core belief that keeps running as a loop. |
-| **Inversion** | One kind of knot: a word or idea whose meaning drifted, through popularization or criticism, until it points almost the opposite way. Every inversion is a knot, but not every knot is an inversion. |
-| **Untying** (rectification) | The move that restores the lost nuance. Never a plain reversal, which would just be a new knot. |
-| **Kept truth** | What the knot got right. An untying carries it forward, which is what makes it a sublation and not a negation. For a personal knot, it's usually that the belief once protected you. |
-| **Overshoot** | The new knot an untying turns into if it freezes in turn. |
-| **Root move** | The mechanism that froze a knot in the first place. |
-| **Lost word** | A meaning that no longer has a word, because the word that carried it drifted away. |
+A reusable method for finding the knots a culture hands down and untying them, laid out as ladders readers can climb from their own starting point. It works at the conceptual depth of [Knots across depths](/knots-across-depths), which explains what knots are, what untying one means, and the terms used here. Its lexical counterpart is [Untying words](/untying-words): a word's drift often marks an inverted universal, and untying the concept changes how the word is heard.
 
 ## Root moves
 
-Personal knots are endless, because each one carries its own memories. Cultural knots mostly come from four root moves, so naming the root move of a knot points straight to its untying.
+Personal knots are endless, because each one carries its own memories. Cultural knots mostly come from four **root moves**, the mechanisms that froze them in the first place, so naming the root move of a knot points straight to its untying.
 
 | Root move | Knot pattern | Untying | Example |
 | --- | --- | --- | --- |
@@ -39,7 +26,7 @@ Boundary-freezing takes three main forms, depending on where the wall goes up:
 - **Withdrawal** freezes it inward: retreating behind the wall and treating the world as indifferent, like the Stoic "inner citadel."
 - **Us versus them** freezes it between groups.
 
-So the knots form a tree: one move at the root, four root moves, and their forms. Compressed all the way, the four may be one move: freezing something living, then forgetting you froze it. Hegel called the freezing power *Verstand* (Understanding), which pins one moment of a living concept and treats it as fixed and whole. *Vernunft* (Reason) sees the movement that moment belongs to. So a knot is never simply false. It's a true moment taken for the whole, and untying it puts it back into motion.
+So the knots form a tree: one move at the root, four root moves, and their forms. Compressed all the way, the four may be one move: freezing something living, then forgetting you froze it. That's Hegel's *Verstand* at work, pinning one moment of a living concept and treating it as the whole.
 
 ## Entry template
 
@@ -88,7 +75,7 @@ A catalog as a whole follows four laws of ontology: entries are **orthogonal** (
 5. **Add a practice and an unlock sign.** Understanding an untying isn't the same as integrating it. The practice gets it into the body and behavior; the sign tells the reader when it's landed.
 6. **Name the overshoot,** so readers don't swing to the other pole.
 7. **Order by prerequisites** into steps of one to three entries (see [Designing the ladder](#designing-the-ladder)).
-8. **List the lost words.** Collect meanings in the topic that no longer have a word, and propose fresh compressions for them.
+8. **List the lost words.** Collect meanings in the topic that no longer have a word, because the word that carried them drifted away, and propose fresh compressions for them.
 
 ## Checking an untying
 

@@ -2,11 +2,12 @@
 title: "Untying core beliefs"
 description: "How core beliefs form from a few salient memories and run every appraisal, and a procedure for untying them at the root by two routes, memory and love, with the capacities each route needs."
 date: 2026-12-14T02:05:00-05:00
-version: "0.1.0"
+updated: 2026-12-14T08:22:00-05:00
+version: "0.1.1"
 tags: ["inner-work", "parts-work", "emotion", "memory-reconsolidation", "consciousness"]
 ---
 
-This is the procedure for the schematic layer of [Knots across depths](/knots-across-depths): finding the core beliefs laid down by experience and untying them at the root. It restates [Aya's process](/following-excitement-through-resistance) in this series' terms and adds a second route for untying, through love. Inner Graph holds the map of a person's beliefs; this is the procedure that runs on it.
+This is the procedure for the schematic depth of [Knots across depths](/knots-across-depths): finding the core beliefs laid down by experience and untying them at the root. It restates [Aya's process](/following-excitement-through-resistance) in this series' terms and adds a second route for untying, through love. Inner Graph holds the map of a person's beliefs; this is the procedure that runs on it.
 
 ## How core beliefs form and run
 
