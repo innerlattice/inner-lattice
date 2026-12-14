@@ -105,7 +105,7 @@ vec2 plant(vec3 p){
     vec3 w = q - vec3(0.0, y, 0.0);
     w.xz = rot(round(a / SEC) * SEC + off) * w.xz;
     float L = mix(0.8, 0.3, k);
-    float el = mix(-0.5, -0.2, k) + 0.05 * sin(t * 1.2 + fi * 1.4);
+    float el = mix(-0.5, -0.6, k) + 0.05 * sin(t * 1.2 + fi * 1.4);
     d = un(d, vec2(leaf(w, vec3(0.0), 0.0, el, L, L * 0.26), 0.0));
   }
   d = un(d, vec2(leaf(q, vec3(0.0, 0.6, 0.0), 0.0, 1.45, 0.26, 0.11), 0.0));
