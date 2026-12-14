@@ -1,0 +1,18 @@
+# Parts are listed in reading order. A `planned` part shows as forthcoming;
+# when it is published, replace it with `post: <slug>` in the same place.
+title: untying knots
+description: >-
+  Knots are inherited defaults that block understanding, held in concepts,
+  words, core beliefs, and the body. Each layer gets a method for untying its
+  knots and a catalog of the common ones, and every layer unties with the
+  same move.
+parts:
+  - post: knots-across-depths
+  - post: untying-concepts
+  - post: catalog-of-concept-knots
+  - post: untying-words
+  - post: catalog-of-word-knots
+  - post: untying-core-beliefs
+  - planned: Mapping your own knots
+  - planned: Untying the body
+  - planned: A map of held patterns
