@@ -384,14 +384,14 @@ vec2 plant(vec3 p){
     d = un(d, vec2(leaf(q, vec3(0.0, 0.8, 0.0), 0.0, 1.3, 0.32, 0.2), 0.0));
     return d;
   }
-  // Evergreen: a slender trunk with whorls of six needle fronds, three whorls and one
-  // more for each major version, up to seven. The same leaves as the sapling, set in exact order.
+  // Evergreen: a slender trunk with whorls of six needle fronds, four whorls and one
+  // more for each major version, up to eight. The same leaves as the sapling, set in exact order.
   float sway = 0.03 * sin(t * 0.8);
   vec3 q = p; q.xy = rot(sway * clamp((q.y + 0.95) / 1.9, 0.0, 1.0)) * q.xy;
   vec2 d = vec2(sdCapsule(q, vec3(0.0, -0.95, 0.0), vec3(0.0, 0.78, 0.0), 0.05), 1.0);
-  float n = min(2.0 + rings, 7.0);
+  float n = min(3.0 + rings, 8.0);
   const float SEC = 1.0471976; // a sixth of a turn
-  for (int i = 0; i < 7; i++) {
+  for (int i = 0; i < 8; i++) {
     float fi = float(i);
     if (fi >= n) break;
     float k = fi / (n - 1.0);
