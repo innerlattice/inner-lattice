@@ -313,7 +313,7 @@ const svgConcepts = { certainty, botanical, crystal };
 /* ---------- 3D concepts: raymarched, with thin-film iridescence ---------- */
 // One program draws two scenes. kind 0 is the faceted gem; kind 1 is the plant:
 // a seed with two cotyledons, a sapling with leaves set at the golden angle, and a
-// fir of crisp hexagonal pyramids. Each moves a little at rest and turns while hovered.
+// fir of six-fold whorls of needle fronds. Each moves a little at rest and turns while hovered.
 
 const VS = `#version 300 es
 in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -334,16 +334,6 @@ float sdVesica(vec2 p, float r, float d){
   p = abs(p); float b = sqrt(r * r - d * d);
   return ((p.y - b) * d > p.x * b) ? length(p - vec2(0.0, b)) : length(p - vec2(-d, 0.0)) - r;
 }
-float sdTri(vec2 p, vec2 p0, vec2 p1, vec2 p2){
-  vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;
-  vec2 v0 = p - p0, v1 = p - p1, v2 = p - p2;
-  vec2 q0 = v0 - e0 * clamp(dot(v0, e0) / dot(e0, e0), 0.0, 1.0);
-  vec2 q1 = v1 - e1 * clamp(dot(v1, e1) / dot(e1, e1), 0.0, 1.0);
-  vec2 q2 = v2 - e2 * clamp(dot(v2, e2) / dot(e2, e2), 0.0, 1.0);
-  float s = sign(e0.x * e2.y - e0.y * e2.x);
-  vec2 d = min(min(vec2(dot(q0, q0), s * (v0.x * e0.y - v0.y * e0.x)), vec2(dot(q1, q1), s * (v1.x * e1.y - v1.y * e1.x))), vec2(dot(q2, q2), s * (v2.x * e2.y - v2.y * e2.x)));
-  return -sqrt(d.x) * sign(d.y);
-}
 
 // A leaf from its base, pointing at azimuth az and elevation el: a thin, cupped vesica.
 float leaf(vec3 p, vec3 base, float az, float el, float L, float W){
@@ -356,15 +346,6 @@ float leaf(vec3 p, vec3 base, float az, float el, float L, float W){
   float r = (b * b / w + w) * 0.5, d = (b * b / w - w) * 0.5;
   vec2 e = vec2(sdVesica(vec2(q.z, q.x), r, d), abs(q.y) - 0.018);
   return min(max(e.x, e.y), 0.0) + length(max(e, 0.0)) - 0.008;
-}
-
-// A regular pyramid of n sides, standing on y = 0: the polytopal tier of the fir.
-float pyramid(vec3 q, float R, float h, float n){
-  float sec = 6.2831853 / n;
-  float a = mod(atan(q.z, q.x) + sec * 0.5, sec) - sec * 0.5;
-  float x = length(q.xz) * cos(a);
-  float rc = R * cos(3.14159265 / n);
-  return sdTri(vec2(x, q.y), vec2(-rc, 0.0), vec2(rc, 0.0), vec2(0.0, h));
 }
 
 vec2 un(vec2 a, vec2 b){ return a.x < b.x ? a : b; }
@@ -403,17 +384,28 @@ vec2 plant(vec3 p){
     d = un(d, vec2(leaf(q, vec3(0.0, 0.8, 0.0), 0.0, 1.3, 0.32, 0.2), 0.0));
     return d;
   }
-  // Evergreen: hexagonal tiers on a trunk, a tier for each major version up to five.
-  vec2 d = vec2(sdCapsule(p, vec3(0.0, -0.98, 0.0), vec3(0.0, -0.5, 0.0), 0.085), 1.0);
-  float n = min(2.0 + rings, 5.0);
-  for (int i = 0; i < 5; i++) {
+  // Evergreen: a slender trunk with whorls of six needle fronds, three whorls and one
+  // more for each major version, up to seven. The same leaves as the sapling, set in exact order.
+  float sway = 0.03 * sin(t * 0.8);
+  vec3 q = p; q.xy = rot(sway * clamp((q.y + 0.95) / 1.9, 0.0, 1.0)) * q.xy;
+  vec2 d = vec2(sdCapsule(q, vec3(0.0, -0.95, 0.0), vec3(0.0, 0.78, 0.0), 0.05), 1.0);
+  float n = min(2.0 + rings, 7.0);
+  const float SEC = 1.0471976; // a sixth of a turn
+  for (int i = 0; i < 7; i++) {
     float fi = float(i);
     if (fi >= n) break;
     float k = fi / (n - 1.0);
-    vec3 q = p - vec3(0.0, -0.64 + k * 1.02, 0.0);
-    q.xz = rot(fi * 0.5236 + 0.06 * sin(t * 0.9 + fi * 1.3)) * q.xz;
-    d = un(d, vec2(pyramid(q, mix(0.82, 0.4, k), mix(0.74, 0.6, k), 6.0), 0.0));
+    float y = mix(-0.5, 0.52, k);
+    // Fold the whorl into one sector, so six fronds cost one leaf.
+    float off = mod(fi, 2.0) * SEC * 0.5;
+    float a = atan(q.z, q.x) - off;
+    vec3 w = q - vec3(0.0, y, 0.0);
+    w.xz = rot(round(a / SEC) * SEC + off) * w.xz;
+    float L = mix(0.8, 0.3, k);
+    float el = mix(-0.5, -0.2, k) + 0.05 * sin(t * 1.2 + fi * 1.4);
+    d = un(d, vec2(leaf(w, vec3(0.0), 0.0, el, L, L * 0.26), 0.0));
   }
+  d = un(d, vec2(leaf(q, vec3(0.0, 0.74, 0.0), 0.0, 1.45, 0.26, 0.11), 0.0));
   return d;
 }
 
@@ -482,18 +474,18 @@ void main(){
     vec3 body = mix(mix(lo, base, 0.6), mix(base, hi, 0.55), diff * 0.85 + 0.1);
     body = mix(body, hi, pow(ndv, 3.0) * 0.25);
     // Light through a thin leaf, seen from the shaded side.
-    if (kind > 0.5 && h.y < 0.5 && stage < 1.5) body += hi * 0.35 * clamp(dot(-n, L), 0.0, 1.0);
+    if (kind > 0.5 && h.y < 0.5) body += hi * 0.35 * clamp(dot(-n, L), 0.0, 1.0);
     float ct = sqrt(1.0 - (1.0 - ndv * ndv) / (1.53 * 1.53));
     vec3 film = nacre(0.38 + 0.07 * sin(dot(toObject(p), vec3(3.0, 2.0, 1.0)) + t * 0.4), ct);
     film = clamp(film / max(dot(film, vec3(0.3333)), 0.05), 0.6, 1.5);
-    float iri = stage < 0.5 ? 0.12 : stage < 1.5 ? 0.2 : 0.28;
+    float iri = kind > 0.5 ? 0.2 : stage < 0.5 ? 0.12 : stage < 1.5 ? 0.2 : 0.28;
     col = mix(body, body * film, iri);
     float fres = pow(1.0 - ndv, 3.0);
     vec3 refl = reflect(rd, n);
     vec3 env = mix(lo * 0.5, hi * 1.2 + 0.15, smoothstep(-0.3, 0.8, refl.y));
     col = mix(col, env * mix(vec3(1.0), film, iri), fres * 0.6);
     vec3 hv = normalize(L + v);
-    col += pow(clamp(dot(n, hv), 0.0, 1.0), stage < 0.5 ? 40.0 : stage < 1.5 ? 70.0 : 160.0) * (stage > 1.5 ? 1.1 : 0.7);
+    col += pow(clamp(dot(n, hv), 0.0, 1.0), kind > 0.5 || stage < 1.5 ? (stage < 0.5 ? 40.0 : 70.0) : 160.0) * (kind < 0.5 && stage > 1.5 ? 1.1 : 0.7);
     col = clamp(col, 0.0, 1.0) * alpha;
   }
   // One quiet twinkle at the evergreen's tip, a little brighter for each major version.
