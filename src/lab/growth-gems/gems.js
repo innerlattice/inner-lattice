@@ -352,18 +352,30 @@ vec2 un(vec2 a, vec2 b){ return a.x < b.x ? a : b; }
 
 vec2 plant(vec3 p){
   if (stage < 0.5) {
-    // Sprout: a seed, a short stem, two cotyledons; the shoot sways.
-    float sway = (0.16 - 0.08 * cert) * sin(t * 1.4);
+    // Sprout: a seed, a stem, two cotyledons; the shoot sways. With each patch the
+    // stem lengthens, the seed spends itself, the cotyledons widen, and a first pair
+    // of true leaves unfurls between them, upright at first and then opening.
+    float g = cert;
+    float sway = (0.16 - 0.08 * g) * sin(t * 1.4);
     vec3 base = vec3(0.0, -0.4, 0.0);
-    vec2 d = vec2(sdEllipsoid(p - vec3(0.0, -0.6, 0.0), vec3(0.42, 0.28, 0.36)), 2.0);
+    vec2 d = vec2(sdEllipsoid(p - vec3(0.0, -0.6, 0.0), vec3(0.42, 0.28, 0.36) * mix(1.06, 0.84, g)), 2.0);
     vec3 q = p - base;
-    q.xy = rot(sway * clamp(q.y / 0.55, 0.0, 1.0)) * q.xy;
+    float rise = mix(0.4, 0.66, g);
+    q.xy = rot(sway * clamp(q.y / rise, 0.0, 1.0)) * q.xy;
     q += base;
-    vec3 top = vec3(0.0, 0.14, 0.0);
+    vec3 top = vec3(0.0, base.y + rise, 0.0);
     d = un(d, vec2(sdCapsule(q, base, top, 0.05), 1.0));
     float flap = 0.06 * sin(t * 1.9 + 1.0);
-    d = un(d, vec2(leaf(q, top, 0.0, 0.38 + flap, 0.68, 0.38), 0.0));
-    d = un(d, vec2(leaf(q, top, 3.14159, 0.5 - flap, 0.58, 0.34), 0.0));
+    float c = mix(0.92, 1.1, g);
+    d = un(d, vec2(leaf(q, top, 0.0, 0.38 + flap, 0.66 * c, 0.37 * c), 0.0));
+    d = un(d, vec2(leaf(q, top, 3.14159, 0.5 - flap, 0.56 * c, 0.33 * c), 0.0));
+    for (int i = 0; i < 2; i++) {
+      float fi = float(i);
+      float grow = smoothstep(0.2 + 0.3 * fi, 0.7 + 0.15 * fi, g);
+      if (grow < 0.05) break;
+      float el = mix(1.45, 0.85, grow) + 0.05 * sin(t * 1.6 + fi * 2.0);
+      d = un(d, vec2(leaf(q, top + vec3(0.0, 0.02, 0.0), 1.5708 + fi * 3.14159, el, 0.52 * grow, 0.28 * grow), 0.0));
+    }
     return d;
   }
   if (stage < 1.5) {
@@ -424,7 +436,7 @@ vec2 gem(vec3 p){
 }
 
 // Scale and centre each figure in its frame: x is object units per view unit, y the figure's middle.
-vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.9, -0.16) : stage < 1.5 ? vec2(1.1, 0.0) : vec2(1.0, -0.06); }
+vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.98, -0.07) : stage < 1.5 ? vec2(1.1, 0.0) : vec2(1.0, -0.06); }
 
 // From the camera's frame to the figure's own, so anything drawn on the figure turns with it.
 vec3 toObject(vec3 p){
