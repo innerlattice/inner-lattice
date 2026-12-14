@@ -3,6 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { formatDate } from '../../lib/dates';
+import { getGrowth } from '../../lib/growth';
 import { getAllSeries } from '../../lib/series';
 import { getTagSlug } from '../../lib/tags';
 
@@ -16,6 +17,22 @@ const samples = ['0.0.3', '0.0.12', '0.2.1', '0.5.0', '0.11.4', '1.2.0', '2.0.3'
 const sampleFor = (slug: string) => samples[[...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % samples.length];
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// Three posts for the placement mocks, one of each stage.
+const placementPosts = (() => {
+  const picked = (['evergreen', 'sapling', 'sprout'] as const)
+    .map((stage) => posts.find((p) => getGrowth(p.data.version)?.stage === stage))
+    .filter((p) => p !== undefined);
+  return picked;
+})();
+const placements = [
+  { id: 'lead', name: 'leading the date', note: 'Where it is now. Closest to the date it qualifies, but it sits at the start of a line the eye returns to.' },
+  { id: 'hang', name: 'hung in the margin', note: 'Outside the text column, as the series nav hangs its arrow. Titles and dates stay aligned with everything else; on narrow screens it needs the page margin.' },
+  { id: 'after-date', name: 'after the date', note: 'The date is read first and the plant qualifies it, before the tags.' },
+  { id: 'end', name: 'ending the meta line', note: 'After the tags, last in the row: found when looked for, out of the reading path.' },
+  { id: 'title', name: 'trailing the title', note: 'Small, after the title text, like a footnote mark. Reads with the title, but draws the eye to the title line.' },
+  { id: 'right', name: 'right edge', note: 'Its own column at the far right, like a status mark. Out of the reading path entirely; a column to scan down.' },
+];
 const series = (await getAllSeries()).find((s) => s.id === 'untying-knots') ?? (await getAllSeries())[0];
 const feature = posts.find((p) => p.id === 'my-desired-future') ?? posts[0];
 const sapling = posts.find((p) => p.id === 'abductive-search-architecture-v0-10') ?? posts[1];
@@ -145,6 +162,43 @@ const stages = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <section class="lab-section mock placements">
+      <h2 class="lab-h">placements in a list</h2>
+      <p class="lab-note">The plant is the only colour on the page, so wherever it sits the eye goes there first. Placement decides what it interrupts; quieting it decides whether it competes at all. With "quiet until hovered", each plant rests in grey and its colour comes back when you hover its row.</p>
+      <label class="placements-quiet"><input type="checkbox" id="quiet" checked /> quiet until hovered</label>
+      <div class="placement-grid">
+        {placements.map((place) => (
+          <div class={`placement place-${place.id}`}>
+            <h3 class="placement-name">{place.name}</h3>
+            <p class="placement-note">{place.note}</p>
+            <ul class="post-list">
+              {placementPosts.map((post) => {
+                const gem = <span class="gem" data-version={post.data.version}></span>;
+                return (
+                  <li class="post-item">
+                    {place.id === 'hang' || place.id === 'right' ? gem : null}
+                    <a href={`/${post.id}`} class="post-title">{post.data.title}</a>
+                    {place.id === 'title' ? <>{' '}{gem}</> : null}
+                    <span class="post-meta">
+                      {place.id === 'lead' ? gem : null}
+                      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                      {place.id === 'after-date' ? gem : null}
+                      <span class="tags">
+                        {post.data.tags.map((tag) => (
+                          <><a class="tag" href={`/tags/${getTagSlug(tag)}`}>{tag}</a>{' '}</>
+                        ))}
+                      </span>
+                      {place.id === 'end' ? gem : null}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
 
     <section class="lab-section mock">
@@ -512,6 +566,92 @@ const stages = [
   }
 
   /* ---------- placements ---------- */
+
+  /* ---------- placements ---------- */
+
+  .placements-quiet {
+    display: inline-flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  .placement-grid {
+    display: grid;
+    gap: var(--spacing-xxl);
+  }
+
+  .placement-name {
+    font-size: var(--text-ui);
+    font-weight: 600;
+    text-transform: lowercase;
+  }
+
+  .placement-note {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .placement .post-item {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* Each plant rests in grey and takes its colour back while its row is hovered. */
+  .placements:has(#quiet:checked) .post-item .gem canvas {
+    filter: grayscale(1) brightness(0.72) contrast(1.3) opacity(0.6);
+    transition: filter 0.4s var(--ease-out);
+  }
+
+  .placements:has(#quiet:checked) .post-item:hover .gem canvas {
+    filter: drop-shadow(0 0.06em 0.08em light-dark(rgb(30 40 50 / 0.22), rgb(0 0 0 / 0.5)));
+  }
+
+  .place-lead .post-meta > .gem:first-child {
+    margin-right: calc(var(--spacing-sm) - var(--spacing-md));
+  }
+
+  .place-after-date .post-meta > time {
+    margin-right: calc(var(--spacing-sm) - var(--spacing-md));
+  }
+
+  /* Hung just outside the card, level with the title, so nothing in the column moves. */
+  .place-hang .post-item > .gem {
+    position: absolute;
+    top: calc(var(--spacing-md) + 0.12em);
+    left: calc(-1 * var(--gem-size) - var(--spacing-xs));
+  }
+
+  .place-title .post-title {
+    display: inline;
+  }
+
+  .place-title .post-item > .gem {
+    --gem-size: 1em;
+    margin-left: 0.1em;
+  }
+
+  .place-title .post-meta {
+    margin-top: var(--spacing-xs);
+  }
+
+  .place-right .post-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--spacing-md);
+  }
+
+  .place-right .post-item > :not(.gem) {
+    grid-column: 1;
+  }
+
+  .place-right .post-item > .gem {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
 
   .mock-article {
     margin-bottom: var(--spacing-xl);
