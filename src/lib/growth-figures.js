@@ -1,6 +1,7 @@
 // The 3D growth plants: a sprout, a sapling, and an evergreen, raymarched in one small
 // WebGL2 program with thin-film iridescence. Each figure moves a little at rest and
-// turns slowly while it, or the row it sits in, is hovered. Shared by the site and the lab.
+// turns slowly while it, or the row it sits in, is hovered, glinting as it turns.
+// Shared by the site and the lab.
 
 // One program draws two scenes. kind 0 is the faceted gem; kind 1 is the plant:
 // a seed with two cotyledons, a sapling with leaves set at the golden angle, and a
@@ -12,10 +13,11 @@ in vec2 p; out vec2 uv; void main(){ uv = p; gl_Position = vec4(p, 0.0, 1.0); }`
 const FS = `#version 300 es
 precision highp float;
 in vec2 uv; out vec4 o;
-uniform float t, spin, kind, stage, cert, rings, px;
+uniform float t, spin, turn, kind, stage, cert, rings, px;
 uniform vec3 hi, mid, lo;
 const float TILT = 0.14;
 mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 
 float sdOct(vec3 p, float s){ p = abs(p); return (p.x + p.y + p.z - s) * 0.57735027; }
 float sdBox(vec3 p, vec3 b){ vec3 q = abs(p) - b; return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0); }
@@ -189,6 +191,19 @@ void main(){
     col = mix(col, env * mix(vec3(1.0), film, iri), fres * 0.6);
     vec3 hv = normalize(L + v);
     col += pow(clamp(dot(n, hv), 0.0, 1.0), kind > 0.5 || stage < 1.5 ? (stage < 0.5 ? 40.0 : 70.0) : 160.0) * (kind < 0.5 && stage > 1.5 ? 1.1 : 0.7);
+    // While it turns, the figure catches the light like a crystal: sharp glints where a
+    // surface swings past one of two lights, and a fine glitter of tiny facets, each
+    // tilted its own way and fixed to the figure, that flash as they line up.
+    if (turn > 0.0) {
+      vec3 L2 = normalize(vec3(0.75, 0.35, 0.7));
+      float glint = pow(clamp(dot(refl, L), 0.0, 1.0), 120.0) + 0.8 * pow(clamp(dot(refl, L2), 0.0, 1.0), 120.0);
+      vec3 cell = floor(toObject(p) * 14.0);
+      vec3 tilt = vec3(hash(cell), hash(cell + 1.7), hash(cell + 3.1)) - 0.5;
+      vec3 fr = reflect(rd, normalize(n + 0.9 * tilt));
+      float glitter = pow(clamp(dot(fr, L), 0.0, 1.0), 300.0) + pow(clamp(dot(fr, L2), 0.0, 1.0), 300.0);
+      glitter *= (hash(cell + 5.3) > 0.35 ? 1.0 : 0.0) * smoothstep(0.0, 0.4, ndv);
+      col += (0.6 + 0.7 * film) * (glint * 1.6 + glitter * 3.0) * turn;
+    }
     col = clamp(col, 0.0, 1.0) * alpha;
   }
   // One quiet twinkle at the evergreen's tip, a little brighter for each major version.
@@ -239,7 +254,7 @@ function initGL() {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   uniforms = Object.fromEntries(
-    ['t', 'spin', 'kind', 'stage', 'cert', 'rings', 'px', 'hi', 'mid', 'lo'].map((u) => [u, gl.getUniformLocation(prog, u)]),
+    ['t', 'spin', 'turn', 'kind', 'stage', 'cert', 'rings', 'px', 'hi', 'mid', 'lo'].map((u) => [u, gl.getUniformLocation(prog, u)]),
   );
   return gl;
 }
@@ -291,6 +306,7 @@ function draw(time, dt) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform1f(uniforms.t, time / 1000);
     gl.uniform1f(uniforms.spin, first.spin ?? 0);
+    gl.uniform1f(uniforms.turn, (first.spinSpeed ?? 0) / SPIN_SPEED);
     gl.uniform1f(uniforms.kind, first.dataset.kind === 'plant' ? 1 : 0);
     gl.uniform1f(uniforms.stage, stageIndex[g.stage]);
     gl.uniform1f(uniforms.cert, g.certainty);
