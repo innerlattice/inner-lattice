@@ -1682,7 +1682,6 @@ html {
   position: relative;
   max-height: var(--toc-inset-height);
   overflow-y: auto;
-  overscroll-behavior: contain;
   list-style: none;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
@@ -1771,9 +1770,12 @@ html {
     transition-delay: 0s;
   }
 
+  /* The sidebar is fixed, so scrolling past its ends stops there; inline in a
+     narrow page, the list hands the scroll on to the page once it reaches an end. */
   .toc-list {
     width: var(--toc-width);
     max-height: var(--toc-sidebar-height);
+    overscroll-behavior: contain;
     padding-block: var(--spacing-lg);
     scrollbar-width: none;
     mask-image: linear-gradient(
