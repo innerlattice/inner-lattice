@@ -16,12 +16,26 @@ title: "Your Post Title"                # required
 description: "Embed summary"            # optional; defaults to the first body paragraph
 date: 2026-01-16T20:10:00-05:00         # required; full timestamp with offset, shown as a date only
 updated: 2026-02-01T09:00:00-05:00      # optional; set after a real revision, never shown
-version: "1.0"                          # optional; quoted, shown on the post as v1.0
+version: "0.1.0"                        # optional; quoted, major.minor.patch, sets the growth stage
 tags: ["consciousness"]                 # optional, defaults to ["note"]
 ---
 ```
 
-When you revise a post, raise `version` and set `updated` to the time of the revision. The version is shown next to the date, so keep version numbers out of titles and body text. The updated time is never shown to readers; it goes to the sitemap's `lastmod`, the `article:modified_time` tag, and the `dateModified` field of the structured data, which search engines read.
+When you revise a post, raise `version` and set `updated` to the time of the revision. Keep version numbers out of titles and body text. The updated time is never shown to readers; it goes to the sitemap's `lastmod`, the `article:modified_time` tag, and the `dateModified` field of the structured data, which search engines read.
+
+### Versions and growth stages
+
+A post's version says how established it is, and readers see it as a growth stage, a small 3D plant beside the date:
+
+| Version | Stage | Reads as |
+| --- | --- | --- |
+| `0.0.x` | sprout | early notes, still changing |
+| `0.x.y` | sapling | taking shape |
+| `x.y.z` | evergreen | established, kept up to date |
+
+Raise the patch for small revisions, the minor as the piece takes shape, and the major once it is established. Within a stage the plant grows with the number that set it, so a `0.0.12` sprout is taller than a `0.0.1`. Hovering or focusing the plant shows its stage, version, and meaning. Posts without a version show no plant, and planned parts of a series show a seed.
+
+The plants are drawn with WebGL2 (`src/lib/growth-figures.js`); where that is unavailable, a flat shape in the stage's colour stands in. The stage rules and colours are in `src/lib/growth.ts`, and the mark itself is `src/components/GrowthGem.astro`.
 
 ### Series
 
@@ -62,6 +76,8 @@ npm run dev      # Start dev server at localhost:4321
 npm run build    # Build for production
 npm run preview  # Preview production build
 ```
+
+Design prototypes live under `/lab/` while the dev server runs, for example `/lab/growth-gems`. The production build leaves them out.
 
 ## Deployment
 

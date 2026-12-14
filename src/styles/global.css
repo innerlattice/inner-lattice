@@ -1433,7 +1433,7 @@ time {
   color: var(--color-text);
   font-size: var(--text-small);
   line-height: var(--leading-snug);
-  text-align: center;
+  text-align: left;
   text-transform: none;
   white-space: nowrap;
   pointer-events: none;
