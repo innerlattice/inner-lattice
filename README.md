@@ -16,9 +16,12 @@ title: "Your Post Title"                # required
 description: "Embed summary"            # optional; defaults to the first body paragraph
 date: 2026-01-16T20:10:00-05:00         # required; full timestamp with offset, shown as a date only
 updated: 2026-02-01T09:00:00-05:00      # optional; set after a real revision, never shown
+version: "1.0"                          # optional; quoted, shown on the post as v1.0
 tags: ["consciousness"]                 # optional, defaults to ["note"]
 ---
 ```
+
+When you revise a post, raise `version` and set `updated` to the time of the revision. The version is shown next to the date, so keep version numbers out of titles and body text. The updated time is never shown to readers; it goes to the sitemap's `lastmod`, the `article:modified_time` tag, and the `dateModified` field of the structured data, which search engines read.
 
 ### Series
 

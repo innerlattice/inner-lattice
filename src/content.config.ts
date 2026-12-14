@@ -10,6 +10,11 @@ const posts = defineCollection({
     // Full timestamps are enforced by src/lib/postDates.mjs.
     date: z.date(),
     updated: z.date().optional(),
+    // Quoted in front matter, since YAML would read 1.10 as the number 1.1.
+    version: z
+      .string({ message: 'version must be a quoted string, such as version: "1.0"' })
+      .regex(/^\d+(\.\d+)*$/, 'version must be numbers separated by dots, such as "1.0" or "1.16.1"')
+      .optional(),
     tags: z.array(z.string()).optional().default(['note']),
   }),
 });

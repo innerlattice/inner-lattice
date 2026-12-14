@@ -275,3 +275,12 @@ test('the not-found page has no site header or footer', async () => {
   const html = await readFile(new URL('../dist/404.html', import.meta.url), 'utf8');
   assert.doesNotMatch(html, /class="site-header"|class="site-footer"/);
 });
+
+test('a versioned post shows its version and names it in structured data', async () => {
+  const html = await readPage('my-desired-future');
+  const unversioned = await readPage('turn-inward');
+
+  assert.match(html, /<span class="version">v1\.16\.1<\/span>/);
+  assert.ok(html.includes('"version":"1.16.1"'));
+  assert.doesNotMatch(unversioned, /class="version"|"version":/);
+});

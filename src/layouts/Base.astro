@@ -8,6 +8,8 @@ interface Props {
   type?: 'website' | 'article';
   publishedTime?: Date;
   modifiedTime?: Date;
+  /** The article's version, such as "1.2", for its structured data. */
+  version?: string;
   /** Leave out the site header and footer, as on the not-found page. */
   bare?: boolean;
   /** The page has a table of contents, which a phone opens from the header. */
@@ -20,6 +22,7 @@ const {
   type = 'website',
   publishedTime,
   modifiedTime,
+  version,
   bare = false,
   contents = false,
 } = Astro.props;
@@ -39,6 +42,7 @@ const structuredData = type === 'article' ? {
   image: socialImage.href,
   datePublished: publishedTime?.toISOString(),
   dateModified: (modifiedTime ?? publishedTime)?.toISOString(),
+  version,
   author: { '@type': 'Person', name: authorName },
   publisher: { '@type': 'Organization', name: siteTitle, url: new URL('/', pageUrl).href },
 } : {

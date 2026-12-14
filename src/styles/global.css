@@ -710,7 +710,8 @@ a[href^="http"]:not([href^="https://innerlattice.com"]):hover {
   color: var(--color-text-muted);
 }
 
-time {
+time,
+.version {
   font-variant-numeric: tabular-nums;
 }
 

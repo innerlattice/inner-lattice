@@ -2,10 +2,9 @@
 title: "My Desired Future"
 description: "The future I desire: a secure floor for everyone, chosen challenge instead of forced suffering, and a civilization that stays colorful, wise, and alive."
 date: 2026-11-23T12:00:00-05:00
+version: "1.16.1"
 tags: ["future", "systems-thinking", "consciousness", "spirituality"]
 ---
-
-*Version 1.16.1*
 
 This is what I desire: the world I want to live in and share with others. It names a destination rather than forecasting what will happen or laying out a step-by-step plan.
 
