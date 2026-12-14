@@ -351,8 +351,10 @@ export function configure(next) {
 }
 
 // Draw a figure into the canvas: kind is 'plant' or 'gem', growth is from getGrowth,
-// and key groups canvases that look the same so they share a drawing.
-export function addFigure(canvas, kind, growth, key) {
+// key groups canvases that look the same so they share a drawing, and angle is the
+// turn, in radians, the figure starts at.
+export function addFigure(canvas, kind, growth, key, angle = 0) {
+  canvas.spin = angle % TURN;
   canvas.dataset.kind = kind;
   canvas.dataset.key = key;
   canvas.dataset.growth = JSON.stringify(growth);

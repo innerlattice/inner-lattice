@@ -16,7 +16,7 @@ const { series, part } = Astro.props.context;
   <ol class="series-parts">
     {series.parts.map((entry) => (
       <li class:list={['series-part', { 'is-planned': !entry.post }]}>
-        <GrowthGem version={entry.post?.data.version} planned={!entry.post} reserve />
+        <GrowthGem version={entry.post?.data.version} slug={entry.post?.id} planned={!entry.post} reserve />
         {entry.post ? (
           <a
             href={`/${entry.post.id}`}

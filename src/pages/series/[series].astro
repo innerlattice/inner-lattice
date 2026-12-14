@@ -30,7 +30,7 @@ const description = `${series.description} ${published} of ${series.parts.length
           <li class="post-item">
             <a href={`/${part.post.id}`} class="post-title">
               {part.title}
-            </a>{" "}<GrowthGem version={part.post.data.version} />
+            </a>{" "}<GrowthGem version={part.post.data.version} slug={part.post.id} />
             <span class="post-meta">
               <time datetime={part.post.data.date.toISOString()}>{formatDate(part.post.data.date)}</time>
             </span>

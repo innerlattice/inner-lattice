@@ -279,7 +279,7 @@ test('the not-found page has no site header or footer', async () => {
 test('a versioned post shows its growth gem and names its version in structured data', async () => {
   const html = await readPage('my-desired-future');
 
-  assert.match(html, /<span class="gem is-evergreen" role="img" aria-label="evergreen, version 1\.16\.1: established, kept up to date" data-version="1\.16\.1" tabindex="0"/);
+  assert.match(html, /<span class="gem is-evergreen" role="img" aria-label="evergreen, version 1\.16\.1: established, kept up to date" data-version="1\.16\.1" data-slug="my-desired-future" tabindex="0"/);
   assert.ok(html.includes('"version":"1.16.1"'));
 });
 

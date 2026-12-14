@@ -3,19 +3,24 @@
 // version. A sprout, a sapling, or an evergreen, drawn in 3D once the page's script runs,
 // and as a plain shape of the stage's colour where it cannot be.
 //
+// The article's slug sets the angle the plant starts at, so a list of them does not
+// all face the same way, yet each faces the same way on every visit.
+//
 // An unversioned article shows no gem. A part of a series that is not yet written
 // shows a seed, and `reserve` keeps a gem's width in a list where others have one.
 import { describeGrowth, getGrowth, stageColors } from '../lib/growth';
 
 interface Props {
   version?: string;
+  /** The article's slug, which sets the angle the plant starts at. */
+  slug?: string;
   planned?: boolean;
   reserve?: boolean;
   /** Reachable by keyboard, so its tooltip can be read without a pointer. */
   focusable?: boolean;
 }
 
-const { version, planned = false, reserve = false, focusable = false } = Astro.props;
+const { version, slug, planned = false, reserve = false, focusable = false } = Astro.props;
 const growth = getGrowth(version);
 ---
 
@@ -25,6 +30,7 @@ const growth = getGrowth(version);
     role="img"
     aria-label={describeGrowth(growth)}
     data-version={growth.version}
+    data-slug={slug}
     tabindex={focusable ? 0 : undefined}
     style={`--gem-color: ${stageColors[growth.stage].mid}`}
   ></span>

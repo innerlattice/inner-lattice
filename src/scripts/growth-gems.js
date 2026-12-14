@@ -4,6 +4,14 @@ import { getGrowth, stageColors } from '../lib/growth';
 import { addFigure, configure, redraw, supported } from '../lib/growth-figures.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// The angle a plant starts at: its article's slug hashed (FNV-1a), taken modulo a
+// full turn in degrees. Different from one article to the next, the same every visit.
+function startAngle(slug = '') {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < slug.length; i++) hash = Math.imul(hash ^ slug.charCodeAt(i), 0x01000193);
+  return (((hash >>> 0) % 360) * Math.PI) / 180;
+}
 let started = false;
 
 export function initGrowthGems() {
@@ -31,7 +39,7 @@ export function initGrowthGems() {
     canvas.setAttribute('aria-hidden', 'true');
     gem.append(canvas);
     gem.classList.add('is-live');
-    addFigure(canvas, 'plant', growth, `${growth.stage}|${growth.rings}`);
+    addFigure(canvas, 'plant', growth, `${growth.stage}|${growth.rings}`, startAngle(gem.dataset.slug));
   }
   tooltip();
 }
