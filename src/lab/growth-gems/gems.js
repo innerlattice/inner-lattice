@@ -388,7 +388,7 @@ vec2 plant(vec3 p){
   // more for each major version, up to eight. The same leaves as the sapling, set in exact order.
   float sway = 0.03 * sin(t * 0.8);
   vec3 q = p; q.xy = rot(sway * clamp((q.y + 0.95) / 1.9, 0.0, 1.0)) * q.xy;
-  vec2 d = vec2(sdCapsule(q, vec3(0.0, -0.95, 0.0), vec3(0.0, 0.78, 0.0), 0.05), 1.0);
+  vec2 d = vec2(sdCapsule(q, vec3(0.0, -0.95, 0.0), vec3(0.0, 0.64, 0.0), 0.05), 1.0);
   float n = min(3.0 + rings, 8.0);
   const float SEC = 1.0471976; // a sixth of a turn
   for (int i = 0; i < 8; i++) {
@@ -405,7 +405,7 @@ vec2 plant(vec3 p){
     float el = mix(-0.5, -0.2, k) + 0.05 * sin(t * 1.2 + fi * 1.4);
     d = un(d, vec2(leaf(w, vec3(0.0), 0.0, el, L, L * 0.26), 0.0));
   }
-  d = un(d, vec2(leaf(q, vec3(0.0, 0.74, 0.0), 0.0, 1.45, 0.26, 0.11), 0.0));
+  d = un(d, vec2(leaf(q, vec3(0.0, 0.6, 0.0), 0.0, 1.45, 0.26, 0.11), 0.0));
   return d;
 }
 
@@ -424,7 +424,7 @@ vec2 gem(vec3 p){
 }
 
 // Scale and centre each figure in its frame: x is object units per view unit, y the figure's middle.
-vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.9, -0.16) : stage < 1.5 ? vec2(1.1, 0.0) : vec2(1.04, 0.0); }
+vec2 fit(){ return kind < 0.5 ? vec2(1.0, 0.0) : stage < 0.5 ? vec2(0.9, -0.16) : stage < 1.5 ? vec2(1.1, 0.0) : vec2(1.0, -0.06); }
 
 // From the camera's frame to the figure's own, so anything drawn on the figure turns with it.
 vec3 toObject(vec3 p){
@@ -491,7 +491,7 @@ void main(){
   // One quiet twinkle at the evergreen's tip, a little brighter for each major version.
   if (stage > 1.5) {
     vec2 f = fit();
-    float top = kind < 0.5 ? 0.84 : (0.98 - f.y) / f.x;
+    float top = kind < 0.5 ? 0.84 : (0.86 - f.y) / f.x;
     vec3 a = vec3(0.0, top, 0.0);
     a.yz = rot(-TILT) * a.yz;
     vec2 tip = a.xy / ((ro.z - a.z) * 0.42);
