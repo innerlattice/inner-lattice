@@ -30,7 +30,6 @@ jobs:
       - name: Build and test the static site
         run: npm test
       - name: Deploy to Cloudflare Workers
-        if: vars.CLOUDFLARE_ACCOUNT_ID != ''
         run: npx --no-install wrangler deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
