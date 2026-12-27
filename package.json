@@ -35,5 +35,8 @@
     "katex": "$katex",
     "dompurify": "3.4.16",
     "http-cache-semantics": "4.3.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.156.0"
   }
 }

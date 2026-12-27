@@ -34,3 +34,6 @@ __pycache__/
 .cache/
 .coverage
 .coverage.json
+
+# Local Cloudflare state
+.wrangler/

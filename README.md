@@ -85,7 +85,9 @@ Design prototypes live under `/lab/` while the dev server runs, for example `/la
 
 ## Deployment
 
-Configured for Coolify auto-deploy on git push to main.
+[Deploy Inner Lattice](.github/workflows/deploy.yml) runs `npm test` on each push to `main`. This builds the site and tests the generated pages. After the tests pass, GitHub Actions publishes `dist/` to the `inner-lattice` Cloudflare Worker. To redeploy, run the workflow manually on `main`.
+
+Manage the custom domain in Cloudflare. Set the repository secret `CLOUDFLARE_API_TOKEN` to a token with Editor access to this Worker. Set the repository variable `CLOUDFLARE_ACCOUNT_ID` to enable deployment. Without it, the workflow only builds and tests.
 
 URLs have no trailing slash. Pages still build to `slug/index.html`, and each page names its slashless URL as canonical.
 
