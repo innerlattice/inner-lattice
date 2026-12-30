@@ -1,60 +1,88 @@
 ---
 title: "Untying core beliefs"
-description: "How core beliefs form from a few salient memories and run every appraisal, and a procedure for untying them at the root by two routes, memory and love, with the capacities each route needs."
+description: "How core beliefs form from a few strong memories and affect how you read every situation, and a procedure for untying them at the root by two routes, memory and love, with the capacities each route needs."
 date: 2026-12-14T02:05:00-05:00
-updated: 2026-12-14T08:45:00-05:00
-version: "0.1.2"
+updated: 2026-12-30T15:10:24-05:00
+version: "0.2.0"
 tags: ["inner-work", "parts-work", "emotion", "memory-reconsolidation", "consciousness"]
 ---
 
-This is the procedure for the schematic depth of [Knots across depths](/knots-across-depths): finding the core beliefs laid down by experience and untying them at the root. It restates [Aya's process](/following-excitement-through-resistance) in this series' terms and adds a second route for untying, through love. Inner Graph holds the map of a person's beliefs; this is the procedure that runs on it.
+This is a procedure for finding the core beliefs you formed from experience, and untying them at the root. Use it when you're stuck, frustrated, or reacting more strongly than a situation calls for.
+
+**If you're working with severe trauma, do this with a trained practitioner.**
+
+The procedure covers the third of the four depths in [Knots across depths](/knots-across-depths). It restates [Aya's process](/following-excitement-through-resistance) in this series' terms and adds a second route for untying, through love.
 
 ## How core beliefs form and run
 
-1. **Formation.** A few salient memories, often from childhood, get fused into one conclusion: "when X happens, Y happens, which means I am Z." It was a coherent conclusion from limited information, and it protected you. That's its kept truth.
-2. **Accretion.** The belief shapes what gets noticed, what's noticed becomes evidence, and new beliefs grow around it into a graph.
-3. **Runtime.** Appraisal checks read from the graph in every moment: is this relevant, what will happen, can I cope, does it fit who I am. Feelings, thoughts, and actions follow.
-4. **Untying.** Reconsolidating the root memory updates the core belief, and the change cascades through the graph. A belief with two roots only weakens until both are reached.
+1. **Formation.** From a few strong memories, often from childhood, you draw one conclusion: "when X happens, Y happens, which means I am Z." It was a coherent conclusion from limited information, and it protected you. That's its kept truth.
+2. **Buildup.** You notice what fits the belief and miss what doesn't. You treat what you noticed as evidence, and form new beliefs from it. Over time you have a network of beliefs that support each other.
+3. **Everyday effect.** In every situation you make quick automatic checks: is this relevant, what will happen, can I cope, does it fit who I am? Your beliefs supply the answers, and your feelings, thoughts, and actions follow from them.
+4. **Untying.** When you recall the original memory and experience something that contradicts it, your brain can store the memory in an updated form. This is called *reconsolidation*. The core belief changes, and the beliefs you built on it loosen. If you formed the belief from two memories, it only weakens until you've worked through both.
 
 ## Prerequisites
 
-Each untying route needs a capacity first. Build the capacity before running the route.
+You can untie a belief by two routes: through **memory** or through **love**. Each route needs a capacity, so build the capacity first. A **part** here means a side of you with its own beliefs and its own way of protecting you.
 
-| Capacity | Gates | If missing |
+| Capacity | What it's for | If you don't have it yet |
 | --- | --- | --- |
-| **Staying with intense feeling** | The memory route: holding a memory active long enough to update it | Feelings flood or shut down; work on resource and grounding first |
-| **Felt self-love** | The love route: warmth directed at a part | Self-love feels empty or strange; use the memory route first, since early reconsolidations often unlock it |
-| **Witnessing** | Both routes: relating to a part instead of being taken over by it | You become the feeling; slow down and widen attention |
+| **Staying with intense feeling** | The memory route: holding a memory active long enough to update it | Your feelings flood you or shut down. Work on grounding and support first. |
+| **Felt self-love** | The love route: warmth directed at a part | Self-love feels empty or strange. Use the memory route first, which often makes self-love easier to feel. |
+| **Witnessing** | Both routes: relating to a part instead of being taken over by it | You become the feeling. Slow down and widen your attention. |
 
 ## The procedure
 
-Use it whenever you notice you're out of flow, stuck, or frustrated.
+Four terms come up in the steps. The [glossary of Aya's process](/following-excitement-through-resistance#glossary) defines them in full.
 
-1. **Orient.** Am I following my highest excitement?
-   1. No: do the most exciting thing (natural flow, not attachment or aversion). Done.
-   2. No, resistance comes up when I go to do it: note the resistance. Go to 3.
-   3. Yes, but something is bugging me: name the specific want that feels stuck.
-2. **Widen.** Consider exciting options outside the current possibility space.
-   1. No desire to consider: ask "what part of me feels it's beneficial to stay the same?" Go to 3.
-   2. Nothing is exciting: feel somatically for a hidden fear-based belief. Go to 3.
-   3. A new exciting option: do it. Go to 1.
-3. **Dialogue.** Thank the resisting part for protecting you. Ask with curiosity what it protects and what it expects would happen. Put its belief into one sentence.
-   1. A past memory comes up: go to 4.
-   2. Anxiety: listen to what it says to do, if it isn't distorted, and run 3 on the part resisting that action.
-   3. Fear: feel it fully until it subsides, then go to 4.
-4. **Untie.** While the belief is active, meet it with a live contradiction, by either route:
-   1. Memory: bring the memory back and experience what contradicts it, through rescripting or new evidence.
-   2. Love: direct warmth at the part, as a caring adult would toward a younger self. No memory needed.
-5. **Check.** Does the part feel acknowledged, and has a realization landed?
-   1. No: go to 3.
-   2. No, and direct needs come first: thank the part and commit to return. Go to 1.
-   3. Yes: go to 2.
+- **Highest excitement:** the option that has the strongest natural pull right now, with no belief driving it.
+- **Natural flow:** acting on your highest excitement with no inner conflict.
+- **Possibility space:** the options you currently see as available.
+- **Distorted anxiety:** anxiety out of proportion to the likely threat.
 
-**The test** comes later: in a similar situation, does the same charge arise, and does your behavior change? If it doesn't, the loop runs again, a layer deeper.
+### 1. Orient
 
-The procedure applies the technique from [Knots across depths](/knots-across-depths#one-technique) at schematic depth: notice (steps 1 to 2), pause and listen (3), meet it with a live contradiction (4), and check whether it updated (5 and the test).
+Ask: am I following my highest excitement?
 
-The terms used here, such as highest excitement, natural flow, possibility space, and distorted anxiety, are defined in the [glossary of Aya's process](/following-excitement-through-resistance#glossary).
+- **No, and nothing is stopping me.** Do the most exciting thing. Check that you're in natural flow, without grasping at something or escaping something. You're done.
+- **No, and I feel resistance when I go to do it.** Note the resistance. Go to step 3.
+- **Yes, but something is bugging me.** Name the specific want that feels stuck. Go to step 2.
+
+### 2. Widen
+
+Consider exciting options outside your current possibility space.
+
+- **I don't want to consider any.** Ask "what part of me feels it's beneficial to stay the same?" Go to step 3.
+- **Nothing is exciting.** Look for a hidden fear-based belief by paying attention to sensations in your body. Go to step 3.
+- **I found a new exciting option.** Do it. Go to step 1.
+
+### 3. Talk with the part
+
+Thank the resisting part for protecting you. Ask with curiosity what it protects, and what it expects would happen. Put its belief into one sentence.
+
+- **A past memory comes up.** Go to step 4.
+- **I feel anxiety.** If the anxiety isn't distorted, listen to what it says to do. Then repeat step 3 with the part that resists doing it.
+- **I feel fear.** Feel it fully until it subsides. Go to step 4.
+
+### 4. Untie
+
+While the belief is active, meet it with a live contradiction, by either route:
+
+- **Memory.** Bring the memory back and experience what contradicts it. You can imagine the scene going differently (*rescripting*) or bring in new evidence.
+- **Love.** Direct warmth at the part, as a caring adult would toward a younger self. You don't need a memory for this route.
+
+### 5. Check
+
+Ask: does the part feel acknowledged, and have I realized something new?
+
+- **No.** Go to step 3.
+- **No, and I have direct needs to meet first.** Thank the part and commit to return. Go to step 1.
+- **Yes.** Go to step 2.
+
+### The test
+
+The real test comes later. In a similar situation, does the old reaction still come up, and do you act differently? If nothing has changed, run the procedure again and look for a deeper belief.
+
+These steps apply the [technique used at every depth](/knots-across-depths#one-technique): notice the knot (steps 1 and 2), pause and listen (step 3), meet the knot with a live contradiction (step 4), and check whether the knot changed (step 5 and the test).
 
 ## Examining a belief
 
@@ -63,29 +91,29 @@ When step 3 surfaces a belief, write down:
 1. Where it came from.
 2. What it has been protecting you from.
 3. Its kept truth: the part worth keeping, as a sensible limit instead of a fear.
-4. The new definition you'd rather hold.
+4. The new belief you'd rather have.
 
-The new belief has landed when you can state it and hear no inner "yeah, but." A "yeah, but" is another belief; take it back to step 3.
+You've taken in the new belief when you can state it and hear no inner "yeah, but." A "yeah, but" is another belief; take it back to step 3.
 
 ## Phases and overshoots
 
-The work moves through three phases, swinging between resource and wound along the way:
+The work has three phases. Along the way, expect to alternate between building support and facing what hurts:
 
 1. **Resource:** build the capacities above.
 2. **Untie:** run the procedure on what comes up.
-3. **Live:** once most of the charge is gone, shift to maintenance, returning to the procedure only when something activates.
+3. **Live:** once your old reactions have mostly eased, return to the procedure only when something sets you off.
 
 Three overshoots to watch for:
 
-- **Love without contact** becomes bypassing: warmth that never reaches the belief.
-- **Contact without love** re-traumatizes: the memory gets reopened with nothing new to meet it.
-- **Untying without living** turns the work into an identity, where shadow work becomes the new way of not being here.
-
-For severe trauma, do this with a trained practitioner.
+- **Love without contact** becomes bypassing: you feel warmth, but you never touch the belief.
+- **Contact without love** can re-traumatize you: you reopen the memory with nothing new to meet it.
+- **Untying without living** turns the work into an identity: working on yourself becomes a new way to avoid your life.
 
 ## A note on knots
 
-Knots aren't enemies. In Kashmir Shaivism, concealment (*tirodhāna*) is one of Shiva's five acts, alongside revealing, and forgetting is what makes recognition possible. Tantra even names three *granthi*, knots that energy pierces on its way up. Seen from the whole, knotting and untying are one play. Seen from inside, a knot can really hurt. The work holds both: no knot is a mistake, and each one is still worth untying. Treating knots as enemies would just be another knot. Untying is a preference, not a duty, and no one can untie another's knot. A reflector can only hold a reference, such as a mirror, a contradiction, or a steadier state, and the person chooses whether to take it up.
+Knots aren't enemies. In Kashmir Shaivism, concealment (*tirodhāna*) is one of Shiva's five acts, alongside revealing, and forgetting is what makes recognition possible. Tantra even names three *granthi*, knots that energy pierces on its way up. Seen from the whole, knotting and untying are one play. Seen from inside, a knot can really hurt. Both are true: no knot is a mistake, and each one is still worth untying.
+
+You don't owe anyone an untying, and no one can untie another person's knot. Someone helping you can offer a mirror, a contradiction, or a steadier state than yours. You choose whether to use it.
 
 ## Lineage
 
