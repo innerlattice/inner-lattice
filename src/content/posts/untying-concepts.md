@@ -2,57 +2,65 @@
 title: "Untying concepts"
 description: "A reusable method for finding the knots a culture hands down and untying them: four root moves that freeze most knots, an entry template, entry criteria, and how to lay a catalog out as a ladder readers can climb from their own starting point."
 date: 2026-12-14T02:09:00-05:00
-updated: 2026-12-14T08:45:00-05:00
-version: "0.2.1"
+updated: 2026-12-30T15:10:24-05:00
+version: "0.3.0"
 tags: ["ontology", "philosophy", "language", "hegel", "inner-work"]
 ---
 
-A reusable method for finding the knots a culture hands down and untying them, laid out as ladders readers can climb from their own starting point. It works at the conceptual depth of [Knots across depths](/knots-across-depths), which explains what knots are, what untying one means, and the terms used here. Its lexical counterpart is [Untying words](/untying-words): a word's drift often marks an inverted universal, and untying the concept changes how the word is heard.
+This is a method for finding the knots a culture hands down, untying them, and collecting them in a catalog that others can use. [Catalog of concept knots](/catalog-of-concept-knots) is one result.
+
+Start with [Knots across depths](/knots-across-depths) if you're new to the series. It explains what knots are, what untying one means, and the terms used here. This post covers knots in concepts, and [Untying words](/untying-words) covers knots in words. The two are linked: when a word's meaning drifts, the concept behind it has often been inverted, and untying the concept changes how you hear the word.
+
+If you only want to untie a knot of your own, read [Root moves](#root-moves) and [Checking an untying](#checking-an-untying). The other sections are for building a catalog.
 
 ## Root moves
 
-Personal knots are endless, because each one carries its own memories. Cultural knots mostly come from four **root moves**, the mechanisms that froze them in the first place, so naming the root move of a knot points straight to its untying.
+There's no end to personal knots, because each one comes from a person's own memories. Cultural knots mostly come from four **root moves**: four ways of treating something living as if it were fixed. Once you can name the root move behind a knot, you know where to look for its untying.
 
-| Root move | Knot pattern | Untying | Example |
+| Root move | What it does | How to untie it | Example knot |
 | --- | --- | --- | --- |
-| **Reification** | Treating a process, relation, or role as a fixed thing | Things are patterns doing jobs | "I am a separate individual" |
+| **Reification** | Treating a process, relation, or role as a fixed thing | Describe the thing by what it does and what it relates to | "I am a separate individual" |
 | **Default flip** | Assuming the wrong side of a pair needs no explanation | Ask which side actually needs a cause | "Things naturally come to rest" |
-| **Boundary-freezing** | Turning a living line between inside and outside, self and other, into a wall | The line is a membrane: real, but alive and selectively permeable | "That's out there, not in me" |
-| **Frame-fixing** | Taking one frame as the only one | Every frame is one of many; add a dimension | "Some knots can never be untied" |
+| **Boundary-freezing** | Turning the line between inside and outside, or self and other, into a wall | Treat the line as a membrane: real, but able to let things through | "That's out there, not in me" |
+| **Frame-fixing** | Taking one frame as the only one | Look for a second frame, or a dimension the first one leaves out | "Some knots can never be untied" |
 
 Boundary-freezing takes three main forms, depending on where the wall goes up:
 
-- **Externalization** freezes the source outward: authority, meaning, or pain placed outside yourself. "Pain is punishment," a God outside to obey, freedom as outer options. Still one of the most common knots today.
-- **Withdrawal** freezes it inward: retreating behind the wall and treating the world as indifferent, like the Stoic "inner citadel."
-- **Us versus them** freezes it between groups.
+- **Externalization** puts the source of authority, meaning, or pain outside yourself. Examples are "pain is punishment," a God outside you to obey, and freedom as having more options. This is still one of the most common knots.
+- **Withdrawal** puts you behind the wall, where you treat the world outside as indifferent, like the Stoic "inner citadel."
+- **Us versus them** puts the wall between groups.
 
-So the knots form a tree: one move at the root, four root moves, and their forms. Compressed all the way, the four may be one move: freezing something living, then forgetting you froze it. That's Hegel's *Verstand* at work, pinning one moment of a living concept and treating it as the whole.
+All four root moves may be versions of one: you freeze something living, then forget that you froze it. Hegel's name for this is *Verstand* (Understanding): you fix one part of a living concept in place and take that part for the whole.
 
 ## Entry template
 
-Every entry in a catalog uses these fields. Knot, untying, lineage, and practice are the core; the rest make an entry ready for a ladder.
+Every entry in a catalog can use these fields. The knot, untying, lineage, and practice are essential. The rest help you arrange entries into a [ladder](#designing-the-ladder), where each untying prepares the reader for the next.
 
 | Field | What it holds | Example: freedom |
 | --- | --- | --- |
 | **Knot** | The inherited default, in the words people actually use. Mark it as an inversion if a word's meaning drifted toward its opposite. | Freedom is the absence of constraint. |
-| **Kept truth** | What the knot gets right, so the untying sublates it instead of just negating it | Coercion and real constraints do limit people. |
-| **Untying** | The rectified view: the lost nuance restored, carrying the kept truth with it | Freedom is being at home with yourself in what is other. |
+| **Kept truth** | What the knot gets right, so the untying can carry it forward | Coercion and real constraints do limit people. |
+| **Untying** | The fuller view, which restores the lost nuance and includes the kept truth | Freedom is being at home with yourself in what is other. |
 | **Root move** | Which of the four root moves froze it | Boundary-freezing (externalization) |
 | **Lineage** | Who saw it before, so readers can go deeper | Hegel |
-| **Practice** | A small, concrete act that applies the [untying technique](/knots-across-depths#one-technique): notice the pattern while it's active, pause the automatic response, meet it with a live contradiction, and check whether the charge drops | When you're activated, ask "what of mine is this showing me?" |
-| **Unlocked when** | An observable sign it's integrated, not just understood. If it never unlocks, the knot is probably stored deeper, in core beliefs or the body, and needs work at that level. | Triggers start to feel like information instead of attacks. |
+| **Practice** | A small, concrete act that applies the [untying technique](/knots-across-depths#one-technique) | When something sets you off, ask "what of mine is this showing me?" |
+| **Unlocked when** | A sign you can observe once the untying has changed how you act | Things that used to set you off start to feel like information. |
 | **Overshoot** | The new knot the untying becomes if it freezes | "Every harm is my own projection, so boundaries are wrong." |
-| **Prerequisites** | Entries that need to settle first | Suffering as information |
+| **Prerequisites** | Entries that need to settle first | Suffering is information. |
+
+If an entry never unlocks for a reader, the knot is probably deeper, in core beliefs or the body, and needs work there.
 
 ## Entry criteria
 
 A knot goes into a catalog only if it passes five tests:
 
-1. **Widely held.** Most people in the culture assume it, not just people who have followed a particular conversation or practice.
+1. **Widely held.** Most people in the culture assume it, including people who have never followed a particular conversation or practice.
 2. **Implicit.** People act on it without noticing they believe it.
 3. **Literal.** It can be stated plainly, without metaphor.
-4. **Root.** It isn't a consequence of a deeper belief. Ask "what would someone have to believe for this to seem true?" and follow it down.
-5. **Universal untying.** The untying states a general principle, not a fix for one situation.
+4. **Root.** It doesn't follow from a deeper belief. Ask "what would someone have to believe for this to seem true?" and repeat until you reach the bottom.
+5. **Universal untying.** The untying states a general principle that applies beyond one situation.
+
+When a knot fails a test, the cause is usually one of these:
 
 | Failure | Sign | Fix |
 | --- | --- | --- |
@@ -62,62 +70,88 @@ A knot goes into a catalog only if it passes five tests:
 | **Conditional** | Phrased as "if X, then Y" | State the assumption that makes the "if" feel true |
 | **Symptom bundle** | One label covering several causes, like a diagnosis by symptoms | Split it by cause, and tell the causes apart |
 
-Words like "just" and "only" are red flags. They often mark a reductive knot hiding inside a sentence.
+Watch for "just" and "only." They often mark a sentence that reduces something to one of its parts.
 
-A catalog as a whole follows four laws of ontology: entries are **orthogonal** (each on its own axis), **coverage** is high, **overlap** is low, and **granularity** is right, with peers at the same level of abstraction.
+Check the catalog as a whole, too:
+
+- **Orthogonality:** each entry makes its own distinction.
+- **Coverage:** the entries together account for most of the topic.
+- **Overlap:** no two entries say the same thing.
+- **Granularity:** neighboring entries are equally general.
 
 ## Building a catalog
 
 1. **Collect the knots.** Gather the defaults people actually say about the topic, in their own words, and keep only those that pass the entry criteria. Note which ones are inversions, words whose meaning drifted.
 2. **Name the root move.** For each knot, ask which of the four froze it. That points to the untying.
-3. **Find the kept truth.** Ask what the knot gets right before you write anything else. Remember authorship too: who made this belief, why, and how could it be remade? Like Chesterton's fence, find out why it was built before taking it down.
+3. **Find the kept truth.** Ask what the knot gets right before you write anything else. Ask who made this belief, why, and how someone could remake it. The rule is Chesterton's fence: find out why a fence was built before you take it down.
 4. **Write the untying.** Restore the lost nuance so it carries the kept truth. If it reads as a plain opposite, it's a new knot; go back to step 3.
-5. **Add a practice and an unlock sign.** Understanding an untying isn't the same as integrating it. The practice gets it into the body and behavior; the sign tells the reader when it's landed.
-6. **Name the overshoot,** so readers don't swing to the other pole.
+5. **Add a practice and an unlock sign.** Understanding an untying isn't the same as integrating it. The practice brings the untying into the reader's behavior, and the sign tells them when it has worked.
+6. **Name the overshoot,** so readers don't swing to the opposite extreme.
 7. **Order by prerequisites** into steps of one to three entries (see [Designing the ladder](#designing-the-ladder)).
-8. **List the lost words.** Collect meanings in the topic that no longer have a word, because the word that carried them drifted away, and propose fresh compressions for them.
+8. **List the lost words.** Collect the meanings that lost their word when the word's sense drifted, and propose a new term for each.
 
 ## Checking an untying
 
-Provisional: a first version, still being refined. Before starting, settle which senses of the knot's key words are in play.
+First, settle which senses of the knot's key words you mean. Then run five checks:
 
-1. **Immanent development.** Follow the belief's own logic until it turns into its opposite, with nothing brought in from outside.
+1. **Contradiction from within.** Take the belief's own premises seriously until they contradict the belief, without adding an outside argument. If you need an outside argument, you haven't found the untying yet. Hegel's readers call this immanent critique.
 2. **Bias check.** Name the side the writer most likely favors, and push harder on the other.
-3. **Edge cases.** Test the untying on extremes. A real sublation handles all of them, where each one-sided view fails somewhere.
+3. **Edge cases.** Test the untying on extremes. A real untying handles all of them, while each one-sided view fails somewhere.
 4. **Self-application.** Turn the untying on itself to see whether it freezes into a new knot.
-5. **Convergence.** Rerun from different starting frames. If they land in the same place, that's a fixed point.
+5. **Convergence.** Start again from a different point of view. If you reach the same untying, you can trust it more.
 
 ## Designing the ladder
 
-A catalog works as a ladder, not a list: readers start wherever they are and climb, and each untying loosens the ground for the next.
+Arrange a catalog as a ladder. Readers start wherever they are and climb, and each untying makes the next one easier.
 
 - **Order by dependency.** Some knots only loosen once others have. Put an entry after the ones it needs.
-- **Let readers find their step.** Tell them to read until something surprises them. That's their step. The steps below it are already integrated; the steps above it aren't reachable yet.
-- **Pace to the next step only.** People integrate the step just past where they are, which is roughly Vygotsky's "zone of proximal development." One to three entries per step is a working guess.
-- **Design for rereading.** A good ladder rewards coming back. Once a step settles, the next one reads differently, so the same text unlocks something new on each visit.
-- **Teach the root moves early, for readers who want them.** Learning one root move unties a whole family of knots at once, which compresses the ladder.
-- **Use fresh compressions alongside familiar words.** Familiar words carry the inversions. Precise new terms can carry a meaning without the baggage.
+- **Let readers find their step.** Tell them to read until something surprises them. That's their step. They already live by the steps below it, and the steps above it won't make sense yet.
+- **Pace to the next step only.** People can take in the step just past where they are, which the psychologist Lev Vygotsky called the "zone of proximal development." One to three entries per step is a working guess.
+- **Design for rereading.** Once a step settles, the next one reads differently, so a reader can find something new in the same text on each visit.
+- **Teach the root moves early, for readers who want them.** A reader who learns one root move can untie a whole family of knots, and needs fewer steps.
+- **Pair familiar words with new terms.** Readers hear the inverted sense in a familiar word. A precise new term has no old sense to get in the way.
 
-### Lossless compression
+### Simple without losing anything
 
-Knots fail at compression in two ways. Some refuse to compress (everything is relative, nothing really means anything). Others compress with loss (simple, but stripped of what mattered). An untying goes through the complexity to the principle underneath, which compresses without loss. This follows Hegel's arc: raw immediacy, then mediation through complexity, then a mediated immediacy, a simplicity that keeps everything.
+A good untying is short, and it still includes everything that mattered. Knots miss this in two ways. Some never get simple ("everything is relative," "nothing really means anything"). Others get simple by leaving out what mattered. To write an untying, work through the complexity until you find the principle underneath, then state that principle.
+
+Hegel described the same path: a first impression, then the complications, then a simplicity that includes them.
 
 ## Individual knots
 
-The method works on three levels. Root moves are universal, catalogs cover the particular knots of a topic or culture, and each person's own knots are individual. Individual knots come from each person's history, so they need a procedure each person can run on their own material, alone or with a reflector. That procedure is [Untying core beliefs](/untying-core-beliefs).
+Root moves are universal, and a catalog covers the knots of one topic or culture. Your individual knots come from your own history, so no catalog can list them. To untie those, alone or with someone who helps you see them, use the procedure in [Untying core beliefs](/untying-core-beliefs).
 
 ## Test cases
 
-A framework this flexible can fit almost anything after the fact, so the strong test is prediction: guess a tradition's root moves before looking closely, then check, and watch for knots that fit none of the four. Each surprise refines the method.
+A framework this flexible can fit almost anything after the fact, so prediction is the stronger test. Guess a tradition's root moves before you look closely, then check your guess, and watch for knots that fit none of the four.
 
-| Case | Predicted | Found | Refinement |
-| --- | --- | --- | --- |
-| **Stoicism** | Default flip (stillness as the ideal); a frozen inside–outside boundary | Both held. *Apatheia* treats the passions as errors to remove, and Hegel criticized Stoic freedom as a retreat into the inner citadel of thought. A live contradiction: Stoic physics is all flux, while its ethics aims at stillness. Surprise: *oikeiosis*, widening what counts as your own from self to all humanity, is a partial untying. | Freezing can point inward as well as outward, so boundary-freezing became the root move, with externalization as its outward form. |
-| **Jung** | Not predicted; fitted afterwards, so weaker evidence | Frame-fixing: a Kantian frame where we only know psychic images. Reification: holding on to the separate ego. Externalized legitimacy: needing to be seen as a scientist. Late ideas like the psychoid were loosening all three. | None yet; a retrofit can only confirm. |
+### Stoicism
+
+**Predicted.** A default flip, with stillness as the ideal, and a frozen boundary between inside and outside.
+
+**Found.** Both. The Stoic ideal of *apatheia* treats the passions as errors to remove, and Hegel criticized Stoic freedom as a retreat into the inner citadel of thought. Stoicism also contradicts itself: its physics is all flux, while its ethics aims at stillness.
+
+**Surprise.** *Oikeiosis*, the practice of widening what counts as your own from yourself to all humanity, is a partial untying.
+
+**What changed.** The Stoics froze the boundary inward, which the method hadn't allowed for. Boundary-freezing became the root move, and externalization became its outward form.
+
+### Jung
+
+**Predicted.** Nothing. The root moves were fitted afterwards, so this case is weaker evidence.
+
+**Found.** Three root moves:
+
+- **Frame-fixing:** a Kantian frame in which we only ever know psychic images.
+- **Reification:** holding on to the separate ego.
+- **Externalization:** needing others to see him as a scientist.
+
+Jung's late ideas, such as the psychoid, were loosening all three.
+
+**What changed.** Nothing. A fit made afterwards can only confirm.
 
 ## Open questions
 
 - How many untyings can a person integrate at once, and how long does each take to settle?
-- How do you tell a real knot from one that only holds inside a frame?
-- Which knots need a community to stay untied, and which hold up alone?
-- What makes a catalog replicate well, so it spreads like an evolving quine and not just because it's true?
+- How do you tell a real knot from one that only looks like a knot from a certain point of view?
+- Which knots need a community to stay untied, and which stay untied for one person alone?
+- What makes people share a catalog and improve it, beyond the catalog being true?
